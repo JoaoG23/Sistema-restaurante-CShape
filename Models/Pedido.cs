@@ -1,13 +1,14 @@
-using System;
 
 namespace Sistema_Restaurante.Models
 {
-    public class Usuario
+    public class Pedido
     {
         public int Id { get; set; }
-        public string NomeCompleto { get; set; }
-        public string UsuarioLogin { get; set; }
-        public string Senha { get; set; }
-        public string TipoUsuario { get; set; }
+        public string Mesa { get; set; }
+        public string TipoPedido { get; set; }
+
+        public int StatusPedido { get; set; } = 0;
+
+        public int IdUsuario { get; set; }
     }
 }

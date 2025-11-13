@@ -1,4 +1,3 @@
-using System;
 
 namespace Sistema_Restaurante.Models
 {
@@ -8,6 +7,6 @@ namespace Sistema_Restaurante.Models
         public string NomeCompleto { get; set; }
         public string UsuarioLogin { get; set; }
         public string Senha { get; set; }
-        public string TipoUsuario { get; set; }
+        public int IdPerfilUsuario { get; set; }
     }
 }
