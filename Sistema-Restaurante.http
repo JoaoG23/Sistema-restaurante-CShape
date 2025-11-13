@@ -6,7 +6,7 @@ POST {{Sistema_Restaurante_HostAddress}}/api/UsuariosApi
 Content-Type: application/json
 
 {
-  "NomeCompleto": "Cliente Teste",
+  "NomeCompleto": "Jose",
   "UsuarioLogin": "cliente",
   "Senha": "senha123",
   "IdTipoUsuario": 2

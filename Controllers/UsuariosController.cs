@@ -17,11 +17,16 @@ namespace Sistema_Restaurante.Controllers
             _appDbContext = appDbContext;
         }
         [HttpPost]
-        public async Task<IActionResult> CriarUsuario(Usuario usuario)
+        public async Task<IActionResult> CriarUsuario([FromBody] Usuario usuario)
         {
+
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
             _appDbContext.Usuarios.Add(usuario);
             await _appDbContext.SaveChangesAsync();
-            return CreatedAtAction(nameof(CriarUsuario), new { id = usuario.Id }, usuario);
+            return CreatedAtAction(nameof(ObterUsuario), new { id = usuario.Id }, usuario);
         }
 
 
