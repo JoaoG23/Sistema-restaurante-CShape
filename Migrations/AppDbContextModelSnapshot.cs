@@ -90,8 +90,7 @@ namespace Sistema_Restaurante.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("IdTipoUsuario")
-                        .IsUnique();
+                    b.HasIndex("IdTipoUsuario");
 
                     b.ToTable("Usuarios");
                 });
@@ -99,8 +98,8 @@ namespace Sistema_Restaurante.Migrations
             modelBuilder.Entity("Sistema_Restaurante.Models.Usuario", b =>
                 {
                     b.HasOne("Sistema_Restaurante.Models.TipoUsuario", "TipoUsuario")
-                        .WithOne()
-                        .HasForeignKey("Sistema_Restaurante.Models.Usuario", "IdTipoUsuario")
+                        .WithMany()
+                        .HasForeignKey("IdTipoUsuario")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 

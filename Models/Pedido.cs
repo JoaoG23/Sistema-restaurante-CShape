@@ -5,7 +5,8 @@ namespace Sistema_Restaurante.Models
     {
         public int Id { get; set; }
 
-        [MaxLength(4)]
+        [MaxLength(4, ErrorMessage = "O campo Mesa deve ter no máximo 4 caracteres.")]
+        [Required(ErrorMessage = "O campo Mesa é obrigatório.")]
         public string Mesa { get; set; }
 
         [MaxLength(50)]

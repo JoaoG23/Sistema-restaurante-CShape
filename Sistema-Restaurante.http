@@ -1,14 +1,35 @@
 @Sistema_Restaurante_HostAddress = http://localhost:5070
 
-GET {{Sistema_Restaurante_HostAddress}}/weatherforecast/
-Accept: application/json
 
-### Request 2
+### Criar novo usuário do tipo "Cliente"
 POST {{Sistema_Restaurante_HostAddress}}/api/UsuariosApi
 Content-Type: application/json
 
 {
-  "NomeCompleto": "João Silva",
-  "UsuarioLogin": "tezte",
-   "Senha": "senha123" 
+  "NomeCompleto": "Cliente Teste",
+  "UsuarioLogin": "cliente",
+  "Senha": "senha123",
+  "IdTipoUsuario": 2
 }
+
+### Listar um usuário específico
+GET {{Sistema_Restaurante_HostAddress}}/api/UsuariosApi/12
+
+### Listar todos os usuários
+GET {{Sistema_Restaurante_HostAddress}}/api/usuarios
+
+
+### Atualizar um usuário existente
+PUT {{Sistema_Restaurante_HostAddress}}/api/UsuariosApi/1
+Content-Type: application/json
+
+{
+  "id":1,
+  "NomeCompleto": "Administrador Atualizado",
+  "UsuarioLogin": "admin_atualizado",
+  "Senha": "nova_senha123",
+  "IdTipoUsuario": 1
+}
+
+### Deletar um usuário
+DELETE {{Sistema_Restaurante_HostAddress}}/api/UsuariosApi/1
