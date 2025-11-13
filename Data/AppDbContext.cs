@@ -13,12 +13,13 @@ namespace Sistema_Restaurante.Data
         
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Configura relação 1:N entre Usuario e TipoUsuario
-            modelBuilder.Entity<TipoUsuario>()
-                .HasOne(t => t.Usuario)
-                .WithMany(u => u.TiposUsuario)
-                .HasForeignKey(t => t.UsuarioId)
-                .OnDelete(DeleteBehavior.Cascade);
+            // Configura relação 1:1 entre Usuario e TipoUsuario
+            // Usuario.IdTipoUsuario é FK para TipoUsuario.Id
+            modelBuilder.Entity<Usuario>()
+                .HasOne(u => u.TipoUsuario)
+                .WithOne()
+                .HasForeignKey<Usuario>(u => u.IdTipoUsuario)
+                .OnDelete(DeleteBehavior.Restrict);
 
             base.OnModelCreating(modelBuilder);
         }

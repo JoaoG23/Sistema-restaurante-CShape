@@ -16,7 +16,7 @@ namespace Sistema_Restaurante.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "7.0.7")
+                .HasAnnotation("ProductVersion", "7.0.11")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -33,13 +33,15 @@ namespace Sistema_Restaurante.Migrations
                         .HasColumnType("integer");
 
                     b.Property<string>("Mesa")
-                        .HasColumnType("text");
+                        .HasMaxLength(4)
+                        .HasColumnType("character varying(4)");
 
                     b.Property<int>("StatusPedido")
                         .HasColumnType("integer");
 
                     b.Property<string>("TipoPedido")
-                        .HasColumnType("text");
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
 
                     b.HasKey("Id");
 
@@ -55,14 +57,10 @@ namespace Sistema_Restaurante.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Descricao")
-                        .HasColumnType("text");
-
-                    b.Property<int>("UsuarioId")
-                        .HasColumnType("integer");
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("UsuarioId");
 
                     b.ToTable("TipoUsuarios");
                 });
@@ -75,34 +73,38 @@ namespace Sistema_Restaurante.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("IdTipoUsuario")
+                        .HasColumnType("integer");
+
                     b.Property<string>("NomeCompleto")
-                        .HasColumnType("text");
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.Property<string>("Senha")
-                        .HasColumnType("text");
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
 
                     b.Property<string>("UsuarioLogin")
-                        .HasColumnType("text");
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("IdTipoUsuario")
+                        .IsUnique();
 
                     b.ToTable("Usuarios");
                 });
 
-            modelBuilder.Entity("Sistema_Restaurante.Models.TipoUsuario", b =>
-                {
-                    b.HasOne("Sistema_Restaurante.Models.Usuario", "Usuario")
-                        .WithMany("TiposUsuario")
-                        .HasForeignKey("UsuarioId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Usuario");
-                });
-
             modelBuilder.Entity("Sistema_Restaurante.Models.Usuario", b =>
                 {
-                    b.Navigation("TiposUsuario");
+                    b.HasOne("Sistema_Restaurante.Models.TipoUsuario", "TipoUsuario")
+                        .WithOne()
+                        .HasForeignKey("Sistema_Restaurante.Models.Usuario", "IdTipoUsuario")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("TipoUsuario");
                 });
 #pragma warning restore 612, 618
         }

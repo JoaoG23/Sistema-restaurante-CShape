@@ -1,24 +1,22 @@
+using System.ComponentModel.DataAnnotations;
 
 namespace Sistema_Restaurante.Models
-{
-    using System;
-    using System.Collections.Generic;
 
+{
     public class Usuario
     {
         public int Id { get; set; }
+        [MaxLength(100)] 
         public string NomeCompleto { get; set; }
+
+        [MaxLength(255)]
         public string UsuarioLogin { get; set; }
+
+        [MaxLength(255)] 
         public string Senha { get; set; }
 
-        // Navegação: um usuário pode ter vários perfis (até 3)
-        public ICollection<TipoUsuario> TiposUsuario { get; set; } = new List<TipoUsuario>();
-
-        // Helper para controlar a quantidade de perfis em memória
-        public void AddPerfil(TipoUsuario perfil)
-        {
-            if (perfil == null) throw new ArgumentNullException(nameof(perfil));
-            TiposUsuario.Add(perfil);
-        }
+        // FK para TipoUsuario: um usuário possui um único perfil
+        public int IdTipoUsuario { get; set; }
+        public TipoUsuario TipoUsuario { get; set; }
     }
 }

@@ -3,4 +3,12 @@
 GET {{Sistema_Restaurante_HostAddress}}/weatherforecast/
 Accept: application/json
 
-###
+### Request 2
+POST {{Sistema_Restaurante_HostAddress}}/api/UsuariosApi
+Content-Type: application/json
+
+{
+  "NomeCompleto": "João Silva",
+  "UsuarioLogin": "tezte",
+   "Senha": "senha123" 
+}
