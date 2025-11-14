@@ -1,13 +1,13 @@
 @Sistema_Restaurante_HostAddress = http://localhost:5070
 
 
-### Criar novo usuário do tipo "Cliente"
+### Criar novo usuário do tipo "Garçom"
 POST {{Sistema_Restaurante_HostAddress}}/api/UsuariosApi
 Content-Type: application/json
 
 {
-  "NomeCompleto": "Jose",
-  "UsuarioLogin": "cliente",
+  "NomeCompleto": "Jose Silva",
+  "UsuarioLogin": "GarconJose",
   "Senha": "senha123",
   "IdTipoUsuario": 2
 }
@@ -16,7 +16,7 @@ Content-Type: application/json
 GET {{Sistema_Restaurante_HostAddress}}/api/UsuariosApi/12
 
 ### Listar todos os usuários
-GET {{Sistema_Restaurante_HostAddress}}/api/usuarios
+GET {{Sistema_Restaurante_HostAddress}}/api/UsuariosApi
 
 
 ### Atualizar um usuário existente

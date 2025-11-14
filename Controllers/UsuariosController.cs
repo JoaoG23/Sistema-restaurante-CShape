@@ -33,14 +33,18 @@ namespace Sistema_Restaurante.Controllers
         [HttpGet]
         public async Task<IActionResult> ObterUsuarios()
         {
-            var usuarios = await _appDbContext.Usuarios.ToListAsync();
+            var usuarios = await _appDbContext.Usuarios
+                .Include(u => u.TipoUsuario)
+                .ToListAsync();
             return Ok(usuarios);
         }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> ObterUsuario(int id)
         {
-            var usuario = await _appDbContext.Usuarios.FindAsync(id);
+            var usuario = await _appDbContext.Usuarios
+                .Include(u => u.TipoUsuario)
+                .FirstOrDefaultAsync(u => u.Id == id);
             if (usuario == null)
             {
                 return NotFound("Usuario não encontrado.");
@@ -52,6 +56,10 @@ namespace Sistema_Restaurante.Controllers
         public async Task<IActionResult> AtualizarUsuario(int id, [FromBody] Usuario UsuarioAtualizado)
         {
 
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
             var usuarioExistente = await _appDbContext.Usuarios.FindAsync(id);
             var usuarioNaoEncontrado = usuarioExistente == null;
             if (usuarioNaoEncontrado)
