@@ -1,6 +1,10 @@
 
 using Sistema_Restaurante.Data;
 using Microsoft.EntityFrameworkCore;
+using Sistema_Restaurante.Utils;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +20,39 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(connectionString)
 );
 
+// Registrar Criptografador para injeção de dependência
+builder.Services.AddScoped<Criptografador>();
+
+// Registrar TokenService para injeção de dependência via interface
+builder.Services.AddScoped<ITokenService, TokenService>();
+
+
+// Token JWT
+var key = Encoding.ASCII.GetBytes("MinhaChaveSecretaSuperSegura123!@#");
+
+builder.Services.AddAuthentication(x =>
+{
+    x.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    x.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+})
+.AddJwtBearer(x =>
+{
+    x.RequireHttpsMetadata = false;
+    x.SaveToken = true;
+    x.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuerSigningKey = true,
+        IssuerSigningKey = new SymmetricSecurityKey(key),
+        ValidateIssuer = false,
+        ValidateAudience = false,
+        ValidateLifetime = true,
+        ClockSkew = TimeSpan.Zero
+    };
+});
+
+builder.Services.AddAuthorization();
+// Token JWT
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -26,6 +63,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

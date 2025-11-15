@@ -2,19 +2,23 @@ using Microsoft.AspNetCore.Mvc;
 using Sistema_Restaurante.Data;
 using Sistema_Restaurante.Models;
 using Microsoft.EntityFrameworkCore;
-using System.Collections.Generic;
+using Sistema_Restaurante.Utils;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Sistema_Restaurante.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize] 
     public class UsuariosApiController : ControllerBase
     {
         private readonly AppDbContext _appDbContext;
+        private readonly Criptografador _criptografador;
 
-        public UsuariosApiController(AppDbContext appDbContext)
+        public UsuariosApiController(AppDbContext appDbContext, Criptografador criptografador)
         {
             _appDbContext = appDbContext;
+            _criptografador = criptografador;
         }
         [HttpPost]
         public async Task<IActionResult> CriarUsuario([FromBody] Usuario usuario)
@@ -24,6 +28,19 @@ namespace Sistema_Restaurante.Controllers
             {
                 return BadRequest(ModelState);
             }
+            // Verificar se o usuário ja existe no banco de dados
+            var usuarioExistente = await _appDbContext.Usuarios
+                .FirstOrDefaultAsync(u => u.UsuarioLogin == usuario.UsuarioLogin);
+                
+            var existeUsuarioNoBanco = usuarioExistente != null;
+            if (existeUsuarioNoBanco)
+            {
+                return BadRequest("Usuário ja cadastrado.");
+            }
+
+            /// Criptografa a senha antes de salvar no banco de dados
+            usuario.Senha = _criptografador.GerarHashSenha(usuario.Senha);
+
             _appDbContext.Usuarios.Add(usuario);
             await _appDbContext.SaveChangesAsync();
             return CreatedAtAction(nameof(ObterUsuario), new { id = usuario.Id }, usuario);

@@ -17,7 +17,6 @@ namespace Sistema_Restaurante.Models
 
         [MaxLength(255)]
         [Required(ErrorMessage = "Senha é obrigatório.")]
-        [JsonIgnore]
         public string Senha { get; set; }
 
         // FK para TipoUsuario: um usuário possui um único perfil
