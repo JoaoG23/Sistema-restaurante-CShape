@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-
+using Sistema_Restaurante;
 namespace Sistema_Restaurante.Models
 {
     public class Pedido
@@ -19,6 +19,7 @@ namespace Sistema_Restaurante.Models
         public string TipoPedido { get; set; }
 
         [MaxLength(30)]
+        [Required(ErrorMessage = "O campo StatusPedido é obrigatório.")]
         public string StatusPedido { get; set; } = "Em preparo";
 
         [Required(ErrorMessage = "O campo quantidade é obrigatório.")]

@@ -3,6 +3,9 @@ using Sistema_Restaurante.Data;
 using Sistema_Restaurante.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
+using Sistema_Restaurante.Enums;
+using Sistema_Restaurante.Dtos;
+using Sistema_Restaurante.Validation;
 
 namespace Sistema_Restaurante.Controllers
 {
@@ -93,19 +96,90 @@ namespace Sistema_Restaurante.Controllers
             return StatusCode(201, pedidoExistente);
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeletarPedido(int id)
+        // COZINHEIRO: ver apenas pedidos do tipo "Prato"
+        [HttpGet("cozinheiro")]
+        [Authorize(Roles = "Cozinheiro")]
+        public async Task<IActionResult> ObterPedidosParaCozinheiro()
         {
-            var pedidoExistente = await _appDbContext.Pedidos.FindAsync(id);
-            if (pedidoExistente == null)
-            {
-                return NotFound("Pedido não encontrado.");
-            }
+            var pedidos = await _appDbContext.Pedidos
+                .Include(p => p.Usuario)
+                    .ThenInclude(u => u.TipoUsuario)
+                .Where(p => p.TipoPedido.Equals("Prato", System.StringComparison.OrdinalIgnoreCase))
+                .ToListAsync();
 
-            _appDbContext.Pedidos.Remove(pedidoExistente);
+            return Ok(pedidos);
+        }
+
+        // COZINHEIRO: atualizar status apenas para pedidos do tipo "Prato"
+        [HttpPut("cozinheiro/{id}/status")]
+        [Authorize(Roles = "Cozinheiro")]
+        public async Task<IActionResult> AtualizarStatusPorCozinheiro(int id, [FromBody] UpdatePedidoStatusDto dto)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var pedido = await _appDbContext.Pedidos.FindAsync(id);
+            if (pedido == null)
+                return NotFound("Pedido não encontrado.");
+
+            if (!pedido.TipoPedido.Equals("Prato", System.StringComparison.OrdinalIgnoreCase))
+                return Forbid("Cozinheiro só pode atualizar pedidos do tipo 'Prato'.");
+
+            pedido.StatusPedido = dto.StatusPedido;
             await _appDbContext.SaveChangesAsync();
 
-            return Ok("Pedido deletado com sucesso.");
+            return Ok(new { pedido.Id, pedido.StatusPedido });
         }
+
+        // BARMAN: ver apenas os próprios pedidos do tipo "Bebida"
+        [HttpGet("barman")]
+        [Authorize(Roles = "Barman")]
+        public async Task<IActionResult> ObterPedidosParaBarman()
+        {
+            var username = User?.Identity?.Name;
+            if (string.IsNullOrEmpty(username)) return Forbid();
+
+            var usuario = await _appDbContext.Usuarios.FirstOrDefaultAsync(u => u.UsuarioLogin == username);
+            if (usuario == null) return Forbid();
+
+            var pedidos = await _appDbContext.Pedidos
+                .Include(p => p.Usuario)
+                .Where(p => p.TipoPedido.Equals("Bebida", System.StringComparison.OrdinalIgnoreCase)
+                            && p.IdUsuario == usuario.Id)
+                .ToListAsync();
+
+            return Ok(pedidos);
+        }
+
+        // BARMAN: atualizar status apenas dos próprios pedidos do tipo "Bebida"
+        [HttpPut("barman/{id}/status")]
+        [Authorize(Roles = "Barman")]
+        public async Task<IActionResult> AtualizarStatusPorBarman(int id, [FromBody] UpdatePedidoStatusDto dto)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var username = User?.Identity?.Name;
+            if (string.IsNullOrEmpty(username)) return Forbid();
+
+            var usuario = await _appDbContext.Usuarios.FirstOrDefaultAsync(u => u.UsuarioLogin == username);
+            if (usuario == null) return Forbid();
+
+            var pedido = await _appDbContext.Pedidos.FindAsync(id);
+            if (pedido == null)
+                return NotFound("Pedido não encontrado.");
+
+            if (!pedido.TipoPedido.Equals("Bebida", System.StringComparison.OrdinalIgnoreCase))
+                return Forbid("Barman só pode atualizar pedidos do tipo 'Bebida'.");
+
+            if (pedido.IdUsuario != usuario.Id)
+                return Forbid("Barman só pode atualizar seus próprios pedidos.");
+
+            pedido.StatusPedido = dto.StatusPedido;
+            await _appDbContext.SaveChangesAsync();
+
+            return Ok(new { pedido.Id, pedido.StatusPedido });
+        }
+
     }
 }

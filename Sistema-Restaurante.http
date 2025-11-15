@@ -48,14 +48,41 @@ Content-Type: application/json
 
 #### Pedidos
 
-### Criar novo pedido
+### Criar novo pedido (Garçom)
 POST {{Sistema_Restaurante_HostAddress}}/api/Pedidos
 Content-Type: application/json
 Authorization: Bearer {{JWT_Token}}
 
 {
   "Mesa": "A1",
+  "NomeSolicitante": "Angelo Silva",
   "TipoPedido": "Comida",
-  "StatusPedido": "Em preparo",
+  "StatusPedido": "teste",
   "IdUsuario": 8
+}
+
+### Cozinheiro - Listar pedidos do tipo "Prato"
+GET {{Sistema_Restaurante_HostAddress}}/api/Pedidos/cozinheiro
+Authorization: Bearer {{JWT_Token}}
+
+### Cozinheiro - Atualizar status de pedido (somente tipo "Prato")
+PUT {{Sistema_Restaurante_HostAddress}}/api/Pedidos/cozinheiro/123/status
+Content-Type: application/json
+Authorization: Bearer {{JWT_Token}}
+
+{
+  "StatusPedido": "Pronto"
+}
+
+### Barman - Listar seus pedidos do tipo "Bebida"
+GET {{Sistema_Restaurante_HostAddress}}/api/Pedidos/barman
+Authorization: Bearer {{JWT_Token}}
+
+### Barman - Atualizar status de seu pedido (somente tipo "Bebida")
+PUT {{Sistema_Restaurante_HostAddress}}/api/Pedidos/barman/456/status
+Content-Type: application/json
+Authorization: Bearer {{JWT_Token}}
+
+{
+  "StatusPedido": "Pronto"
 }
