@@ -9,13 +9,13 @@ namespace Sistema_Restaurante.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class AutenticacaoApiController : ControllerBase
+    public class AutenticacaoController : ControllerBase
     {
         private readonly AppDbContext _appDbContext;
         private readonly Criptografador _criptografador;
         private readonly ITokenService _tokenService;
 
-        public AutenticacaoApiController(AppDbContext appDbContext, Criptografador criptografador, ITokenService tokenService)
+        public AutenticacaoController(AppDbContext appDbContext, Criptografador criptografador, ITokenService tokenService)
         {
             _appDbContext = appDbContext;
             _criptografador = criptografador;

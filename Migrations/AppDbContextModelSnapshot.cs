@@ -33,17 +33,21 @@ namespace Sistema_Restaurante.Migrations
                         .HasColumnType("integer");
 
                     b.Property<string>("Mesa")
+                        .IsRequired()
                         .HasMaxLength(4)
                         .HasColumnType("character varying(4)");
 
-                    b.Property<int>("StatusPedido")
-                        .HasColumnType("integer");
+                    b.Property<string>("StatusPedido")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
 
                     b.Property<string>("TipoPedido")
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("IdUsuario");
 
                     b.ToTable("Pedidos");
                 });
@@ -77,14 +81,17 @@ namespace Sistema_Restaurante.Migrations
                         .HasColumnType("integer");
 
                     b.Property<string>("NomeCompleto")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
                     b.Property<string>("Senha")
+                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("character varying(255)");
 
                     b.Property<string>("UsuarioLogin")
+                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("character varying(255)");
 
@@ -93,6 +100,17 @@ namespace Sistema_Restaurante.Migrations
                     b.HasIndex("IdTipoUsuario");
 
                     b.ToTable("Usuarios");
+                });
+
+            modelBuilder.Entity("Sistema_Restaurante.Models.Pedido", b =>
+                {
+                    b.HasOne("Sistema_Restaurante.Models.Usuario", "Usuario")
+                        .WithMany("Pedidos")
+                        .HasForeignKey("IdUsuario")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Usuario");
                 });
 
             modelBuilder.Entity("Sistema_Restaurante.Models.Usuario", b =>
@@ -104,6 +122,11 @@ namespace Sistema_Restaurante.Migrations
                         .IsRequired();
 
                     b.Navigation("TipoUsuario");
+                });
+
+            modelBuilder.Entity("Sistema_Restaurante.Models.Usuario", b =>
+                {
+                    b.Navigation("Pedidos");
                 });
 #pragma warning restore 612, 618
         }

@@ -1,9 +1,9 @@
 @Sistema_Restaurante_HostAddress = http://localhost:5070
-@JWT_Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6ImFuZ2VsbyIsInJvbGUiOiJDb3ppbmhlaXJvIiwianRpIjoiZTU4YWY1OTAtMDE5Mi00YzZhLTk4MmQtNzQ0OGM4NWI1OWRmIiwibmJmIjoxNzYzMjExODQ2LCJleHAiOjE3NjMyMTkwNDYsImlhdCI6MTc2MzIxMTg0Nn0.W9UcpF5TLqmc5JlNblE3iQkln4kH7pXZqQqVDwNbZXs
+@JWT_Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6Impvc2UiLCJyb2xlIjoiMiIsImp0aSI6ImRkMTM1OTVkLWI2M2ItNGJjZC05ZGM5LTRlYzJhM2RjN2Y1YyIsIm5iZiI6MTc2MzIyNzcwOCwiZXhwIjoxNzYzMjM0OTA4LCJpYXQiOjE3NjMyMjc3MDh9.Lx3ScxlTILttl_qmHPSRhdt8yv67s4WAkeiRaB64IVo
 
 
 ### Criar novo usuário do tipo "Garçom"
-POST {{Sistema_Restaurante_HostAddress}}/api/UsuariosApi
+POST {{Sistema_Restaurante_HostAddress}}/api/Usuarios
 Content-Type: application/json
 
 {
@@ -14,15 +14,15 @@ Content-Type: application/json
 }
 
 ### Listar um usuário específico
-GET {{Sistema_Restaurante_HostAddress}}/api/UsuariosApi/8
+GET {{Sistema_Restaurante_HostAddress}}/api/Usuarios/8
 Authorization: Bearer {{JWT_Token}}
 
 ### Listar todos os usuários
-GET {{Sistema_Restaurante_HostAddress}}/api/UsuariosApi
-
+GET {{Sistema_Restaurante_HostAddress}}/api/Usuarios
+Authorization: Bearer {{JWT_Token}}
 
 ### Atualizar um usuário existente
-PUT {{Sistema_Restaurante_HostAddress}}/api/UsuariosApi/1
+PUT {{Sistema_Restaurante_HostAddress}}/api/Usuarios/1
 Content-Type: application/json
 
 {
@@ -34,14 +34,28 @@ Content-Type: application/json
 }
 
 ### Deletar um usuário
-DELETE {{Sistema_Restaurante_HostAddress}}/api/UsuariosApi/1
+DELETE {{Sistema_Restaurante_HostAddress}}/api/Usuarios/1
 
 
 ### Login de usuário
-POST {{Sistema_Restaurante_HostAddress}}/api/AutenticacaoApi/login
+POST {{Sistema_Restaurante_HostAddress}}/api/Autenticacao/login
 Content-Type: application/json
 
 {
   "UsuarioLogin": "jose",
   "Senha": "jose"
+}
+
+#### Pedidos
+
+### Criar novo pedido
+POST {{Sistema_Restaurante_HostAddress}}/api/Pedidos
+Content-Type: application/json
+Authorization: Bearer {{JWT_Token}}
+
+{
+  "Mesa": "A1",
+  "TipoPedido": "Comida",
+  "StatusPedido": "Em preparo",
+  "IdUsuario": 8
 }

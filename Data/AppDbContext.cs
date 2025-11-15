@@ -10,7 +10,7 @@ namespace Sistema_Restaurante.Data
         public DbSet<Pedido> Pedidos { get; set; }
         public DbSet<Usuario> Usuarios { get; set; }
         public DbSet<TipoUsuario> TipoUsuarios { get; set; }
-        
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             // Configura relação N:1 entre Usuario e TipoUsuario
@@ -20,6 +20,20 @@ namespace Sistema_Restaurante.Data
                 .WithMany()
                 .HasForeignKey(u => u.IdTipoUsuario)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            base.OnModelCreating(modelBuilder);
+
+            // Configuração da relação 1:N entre Usuario e Pedido
+            modelBuilder.Entity<Pedido>()
+                .HasOne(p => p.Usuario)          // Um pedido tem um usuário
+                .WithMany(u => u.Pedidos)        // Um usuário tem muitos pedidos
+                .HasForeignKey(p => p.IdUsuario) // Chave estrangeira
+                .OnDelete(DeleteBehavior.Restrict); // Ou Cascade, SetNull, etc.
+
+            // Configuração opcional para garantir que a FK seja obrigatória
+            modelBuilder.Entity<Pedido>()
+                .Property(p => p.IdUsuario)
+                .IsRequired();
 
             base.OnModelCreating(modelBuilder);
         }
