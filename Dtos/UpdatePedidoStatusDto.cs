@@ -1,5 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-using Sistema_Restaurante.Validation;
 
 namespace Sistema_Restaurante.Dtos
 {

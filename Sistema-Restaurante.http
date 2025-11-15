@@ -1,6 +1,5 @@
 @Sistema_Restaurante_HostAddress = http://localhost:5070
-@JWT_Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6Impvc2UiLCJyb2xlIjoiMiIsImp0aSI6ImRkMTM1OTVkLWI2M2ItNGJjZC05ZGM5LTRlYzJhM2RjN2Y1YyIsIm5iZiI6MTc2MzIyNzcwOCwiZXhwIjoxNzYzMjM0OTA4LCJpYXQiOjE3NjMyMjc3MDh9.Lx3ScxlTILttl_qmHPSRhdt8yv67s4WAkeiRaB64IVo
-
+@JWT_Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6Impvc2UiLCJyb2xlIjoiMiIsImp0aSI6IjgwODg4YmYxLTI4MGQtNGQ4My04ODBiLTY1MjAyZGE1NzNiMSIsIm5iZiI6MTc2MzI0OTcyMSwiZXhwIjoxNzYzMjU2OTIxLCJpYXQiOjE3NjMyNDk3MjF9.ux_2H54eInwfRmxrRBjAyVfKcaPltWZbO9tKTZN04ME
 
 ### Criar novo usuário do tipo "Garçom"
 POST {{Sistema_Restaurante_HostAddress}}/api/Usuarios
@@ -41,6 +40,10 @@ DELETE {{Sistema_Restaurante_HostAddress}}/api/Usuarios/1
 POST {{Sistema_Restaurante_HostAddress}}/api/Autenticacao/login
 Content-Type: application/json
 
+# {
+#   "UsuarioLogin": "angelo",
+#   "Senha": "angelo"
+# }
 {
   "UsuarioLogin": "jose",
   "Senha": "jose"
@@ -54,10 +57,11 @@ Content-Type: application/json
 Authorization: Bearer {{JWT_Token}}
 
 {
-  "Mesa": "A1",
-  "NomeSolicitante": "Angelo Silva",
-  "TipoPedido": "Comida",
-  "StatusPedido": "teste",
+  "Mesa": "A2",
+  "NomeSolicitante": "Marciano",
+  "TipoPedido": "Prato",
+  "Quantidade": 1,
+  "StatusPedido": "Em preparo",
   "IdUsuario": 8
 }
 
@@ -66,7 +70,7 @@ GET {{Sistema_Restaurante_HostAddress}}/api/Pedidos/cozinheiro
 Authorization: Bearer {{JWT_Token}}
 
 ### Cozinheiro - Atualizar status de pedido (somente tipo "Prato")
-PUT {{Sistema_Restaurante_HostAddress}}/api/Pedidos/cozinheiro/123/status
+PUT {{Sistema_Restaurante_HostAddress}}/api/Pedidos/cozinheiro/11/status
 Content-Type: application/json
 Authorization: Bearer {{JWT_Token}}
 
@@ -79,7 +83,7 @@ GET {{Sistema_Restaurante_HostAddress}}/api/Pedidos/barman
 Authorization: Bearer {{JWT_Token}}
 
 ### Barman - Atualizar status de seu pedido (somente tipo "Bebida")
-PUT {{Sistema_Restaurante_HostAddress}}/api/Pedidos/barman/456/status
+PUT {{Sistema_Restaurante_HostAddress}}/api/Pedidos/barman/11/status
 Content-Type: application/json
 Authorization: Bearer {{JWT_Token}}
 

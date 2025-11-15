@@ -42,6 +42,9 @@ namespace Sistema_Restaurante.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
+                    b.Property<int>("Quantidade")
+                        .HasColumnType("integer");
+
                     b.Property<string>("StatusPedido")
                         .IsRequired()
                         .HasMaxLength(30)
@@ -51,9 +54,6 @@ namespace Sistema_Restaurante.Migrations
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
-
-                    b.Property<int>("quantidade")
-                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 

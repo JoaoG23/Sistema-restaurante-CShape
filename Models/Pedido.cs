@@ -23,7 +23,7 @@ namespace Sistema_Restaurante.Models
         public string StatusPedido { get; set; } = "Em preparo";
 
         [Required(ErrorMessage = "O campo quantidade é obrigatório.")]
-        public int quantidade { get; set; } = 1;
+        public int Quantidade { get; set; } = 1;
         // FK para Usuario
         public int IdUsuario { get; set; }
 
