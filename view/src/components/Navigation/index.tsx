@@ -4,10 +4,10 @@ export const Navigation = () => {
   const location = useLocation()
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-primary">
+    <nav className="navbar navbar-expand-lg navbar-dark bg-secondary">
       <div className="container">
         <Link className="navbar-brand" to="/">
-          My App
+          Sistema Restaurante
         </Link>
 
         <button

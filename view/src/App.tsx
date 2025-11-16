@@ -4,6 +4,7 @@ import { Footer } from "./components/Footer";
 import { Login } from "./pages/Login";
 import { NotFound } from "./pages/NotFound";
 import { useAuth } from "./contexts/useAuth";
+import { PrivateRoute } from "./components/PrivateRoute";
 
 function App() {
   const { isAuthenticated } = useAuth();
@@ -14,7 +15,14 @@ function App() {
       <main className="flex-grow-1">
         <Routes>
           <Route path="/" element={<Login />} />
-          <Route path="/home" element={<div> teste</div>} />
+          <Route
+            path="/home"
+            element={
+              <PrivateRoute redirectTo="/">
+                <div> teste</div>
+              </PrivateRoute>
+            }
+          />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
