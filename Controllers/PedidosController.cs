@@ -100,7 +100,7 @@ namespace Sistema_Restaurante.Controllers
         }
 
         // COZINHEIRO: ver apenas pedidos do tipo "Prato"
-        [HttpGet("cozinheiro")]
+        [HttpGet("cozinha")]
         [Authorize(Roles = "2")]
         public async Task<IActionResult> ObterPedidosParaCozinheiro()
         {
@@ -132,7 +132,7 @@ namespace Sistema_Restaurante.Controllers
         }
 
         // COZINHEIRO: atualizar status apenas para pedidos do tipo "Prato"
-        [HttpPut("cozinheiro/{id}/status")]
+        [HttpPut("cozinha/{id}/status")]
         [Authorize(Roles = "2")]
         public async Task<IActionResult> AtualizarStatusPorCozinheiro(int id, [FromBody] UpdatePedidoStatusDto dto)
         {
@@ -153,7 +153,7 @@ namespace Sistema_Restaurante.Controllers
         }
 
         // BARMAN: ver apenas os próprios pedidos do tipo "Bebida"
-        [HttpGet("barman")]
+        [HttpGet("copa")]
         [Authorize(Roles = "3")]
         public async Task<IActionResult> ObterPedidosParaBarman()
         {
@@ -185,14 +185,8 @@ namespace Sistema_Restaurante.Controllers
             return Ok(pedidos);
         }
 
-        private async Task<Usuario> ValidarExisteUsuarioPorId(int id)
-        {
-            var usuario = await _appDbContext.Usuarios.FindAsync(id);
-            return usuario;
-        }
-
         // BARMAN: atualizar status apenas dos próprios pedidos do tipo "Bebida"
-        [HttpPut("barman/{id}/status")]
+        [HttpPut("copa/{id}/status")]
         [Authorize(Roles = "3")]
         public async Task<IActionResult> AtualizarStatusPorBarman(int id, [FromBody] UpdatePedidoStatusDto dto)
         {
