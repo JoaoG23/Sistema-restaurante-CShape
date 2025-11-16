@@ -58,6 +58,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     user,
     token,
     isAuthenticated: Boolean(token),
+    roleId: user ? user.idTipoUsuario : null,
+    hasRoleId: (roleId) => (user ? user.idTipoUsuario === roleId : false),
+    hasAnyRoleId: (roleIds) =>
+      user ? roleIds.includes(user.idTipoUsuario) : false,
     login: handleLogin,
     logout: handleLogout,
   };

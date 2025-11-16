@@ -5,15 +5,21 @@ import { useAuth } from "../../contexts/useAuth";
 interface PrivateRouteProps {
   children: React.ReactNode;
   redirectTo?: string;
+  allowedRoleIds?: number[];
 }
 
 export const PrivateRoute: React.FC<PrivateRouteProps> = ({
   children,
   redirectTo = "/",
+  allowedRoleIds,
 }) => {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, hasAnyRoleId } = useAuth();
 
-  const isAllowed = isAuthenticated;
+  let isAllowed = isAuthenticated;
+
+  if (isAllowed && allowedRoleIds && allowedRoleIds.length > 0) {
+    isAllowed = hasAnyRoleId(allowedRoleIds);
+  }
 
   return isAllowed ? <>{children}</> : <Navigate to={redirectTo} />;
 };

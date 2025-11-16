@@ -5,29 +5,44 @@ import { Login } from "./pages/Login";
 import { NotFound } from "./pages/NotFound";
 import { useAuth } from "./contexts/useAuth";
 import { PrivateRoute } from "./components/PrivateRoute";
+type Props = {
+  children?: React.ReactNode | React.ReactNode[];
+};
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+const Layout: React.FC<Props> = ({ children }) => {
+  return (
+    <main className="">
+      <Navigation />
+      <section className="flex-grow-1">{children}</section>
+      <Footer />
+    </main>
+  );
+};
 
 function App() {
-  const { isAuthenticated } = useAuth();
+  // const { isAuthenticated } = useAuth();
 
   return (
-    <div className="d-flex flex-column min-vh-100">
-      {isAuthenticated && <Navigation />}
-      <main className="flex-grow-1">
-        <Routes>
-          <Route path="/" element={<Login />} />
+    <>
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="logged">
           <Route
-            path="/home"
+            path="home"
             element={
-              <PrivateRoute redirectTo="/">
-                <div> teste</div>
+              <PrivateRoute allowedRoleIds={[2]} redirectTo="/">
+                <Layout>
+                  <h1> Home</h1>
+                </Layout>
               </PrivateRoute>
             }
           />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
-      <Footer />
-    </div>
+        </Route>
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+      <ToastContainer />
+    </>
   );
 }
 

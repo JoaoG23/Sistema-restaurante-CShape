@@ -1,10 +1,13 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation } from "react-router-dom";
+import { useAuth } from "../../contexts/useAuth";
 
 export const Navigation = () => {
-  const location = useLocation()
+  const location = useLocation();
+
+  const { logout } = useAuth();
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-secondary">
+    <nav className="navbar navbar-expand-lg navbar-dark bg-danger">
       <div className="container">
         <Link className="navbar-brand" to="/">
           Sistema Restaurante
@@ -23,31 +26,32 @@ export const Navigation = () => {
           <ul className="navbar-nav ms-auto">
             <li className="nav-item">
               <Link
-                className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}
-                to="/"
+                className={`nav-link ${
+                  location.pathname === "/logged/home" ? "active" : ""
+                }`}
+                to="/logged/home"
               >
-                Home
+                Pedidos
               </Link>
             </li>
             <li className="nav-item">
               <Link
-                className={`nav-link ${location.pathname === '/about' ? 'active' : ''}`}
-                to="/about"
+                className={`nav-link ${
+                  location.pathname === "/logged/home" ? "active" : ""
+                }`}
+                to="/logged/usuario"
               >
-                About
+                Usuário
               </Link>
             </li>
-            <li className="nav-item">
-              <Link
-                className={`nav-link ${location.pathname === '/contact' ? 'active' : ''}`}
-                to="/contact"
-              >
-                Contact
+            <li className="nav-item" role="button" onClick={() => logout()}>
+              <Link className="nav-link" to="/">
+                Logout
               </Link>
             </li>
           </ul>
         </div>
       </div>
     </nav>
-  )
-}
+  );
+};

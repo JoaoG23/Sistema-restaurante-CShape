@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { useAuth } from "../../contexts/useAuth";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 type LoginFormData = {
   usuarioLogin: string;
@@ -26,9 +26,9 @@ export const Login = () => {
 
     try {
       await login(data.usuarioLogin, data.senha);
-
+      toast.success("Login realizado com sucesso");
       setTimeout(() => {
-        navigate("/home");
+        navigate("/logged/home");
       }, 2000);
     } catch (error: unknown) {
       const message =
@@ -46,10 +46,11 @@ export const Login = () => {
         <div className="col-md-6">
           <div className="card">
             <div className="card-body">
+              <h3 className="text-center mb-4">Sistema Restaurante</h3>
               <h2 className="card-title text-center mb-4">Login</h2>
 
               <form onSubmit={handleSubmit(onSubmit)} noValidate>
-                <div className="mb-3">
+                <div className="mb-2">
                   <label htmlFor="usuarioLogin" className="form-label">
                     Usuário
                   </label>
@@ -70,7 +71,7 @@ export const Login = () => {
                   )}
                 </div>
 
-                <div className="mb-3">
+                <div className="mb-2">
                   <label htmlFor="senha" className="form-label">
                     Senha
                   </label>
@@ -99,17 +100,11 @@ export const Login = () => {
 
                 <button
                   type="submit"
-                  className="btn btn-primary w-100 mb-3"
+                  className="btn btn-danger w-100 mb-3"
                   disabled={isSubmitting}
                 >
                   {isSubmitting ? "Entrando..." : "Login"}
                 </button>
-
-                <div className="text-center">
-                  <Link to="/forgot-password" className="text-decoration-none">
-                    Forgot your password?
-                  </Link>
-                </div>
               </form>
             </div>
           </div>
