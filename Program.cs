@@ -11,6 +11,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddControllers();
+builder.Services.AddCors();
+
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
@@ -54,6 +56,12 @@ builder.Services.AddAuthorization();
 // Token JWT
 
 var app = builder.Build();
+app.UseCors(builder => builder
+    .AllowAnyOrigin()    // Qualquer origem
+    .AllowAnyMethod()    // Qualquer método (GET, POST, etc)
+    .AllowAnyHeader()    // Qualquer header
+);
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

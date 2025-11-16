@@ -40,10 +40,6 @@ DELETE {{Sistema_Restaurante_HostAddress}}/api/Usuarios/1
 POST {{Sistema_Restaurante_HostAddress}}/api/Autenticacao/login
 Content-Type: application/json
 
-# {
-#   "UsuarioLogin": "angelo",
-#   "Senha": "angelo"
-# }
 {
   "UsuarioLogin": "jose",
   "Senha": "jose"
