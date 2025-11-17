@@ -51,6 +51,63 @@ Sistema completo para gerenciamento de pedidos em restaurantes, com suporte a di
    npm install
    ```
 
+## Configuração do Banco de Dados
+
+### 1. Configuração do PostgreSQL
+
+O sistema utiliza o PostgreSQL como banco de dados. Siga os passos abaixo para configurar:
+
+1. **Instale o PostgreSQL** (caso ainda não tenha)
+   - Baixe em: [PostgreSQL Downloads](https://www.postgresql.org/download/)
+   - Durante a instalação, anote a senha do usuário postgres
+
+2. **Crie um banco de dados**
+   ```sql
+   CREATE DATABASE Sistema_Restaurante;
+   ```
+
+3. **Configure a connection string**
+   O arquivo `appsettings.json` já contém uma configuração padrão:
+   ```json
+   {
+     "ConnectionStrings": {
+       "AppDbConectionString": "Host=localhost;Port=5432;Database=Sistema_Restaurante;Username=admin;Password=admin"
+     }
+   }
+   ```
+
+   **Importante:** Por questões de segurança, recomenda-se:
+   - Não versionar credenciais reais no controle de origem
+   - Usar variáveis de ambiente ou User Secrets em ambiente de desenvolvimento
+   - Para produção, utilize um gerenciador de segredos ou variáveis de ambiente
+
+4. **Aplicar migrações**
+   ```bash
+   # Navegue até a pasta do projeto
+   cd Sistema-Restaurante
+   
+   # Aplicar migrações
+   dotnet ef database update
+   ```
+
+### 2. Configuração de Ambiente
+
+Para desenvolvimento, você pode usar o arquivo `appsettings.json` para sobrescrever as configurações:
+
+```json
+{
+  "ConnectionStrings": {
+    "AppDbConectionString": "Host=localhost;Port=5432;Database=Sistema_Restaurante;Username=seu_usuario;Password=sua_senha"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  }
+}
+```
+
 ## Como executar
 
 ### Backend (API)
@@ -229,6 +286,6 @@ public async Task<IActionResult> ObterPedidosParaBarman()
 
 Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
 
-## Observações
+## Observações 
 
 - O sistema ficou faltando algumas funcionalidade como cardápio devido alguma limitação do tempo do desenvolvedor. Qualquer dúvida ou sugestão, entre em contato com o desenvolvedor.
