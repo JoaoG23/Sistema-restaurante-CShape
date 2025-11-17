@@ -128,7 +128,10 @@ Sistema-restaurante-CShape/
 ### 1. Login como Garçom
 - Acesse a aplicação em `http://localhost:5173`
 - Faça login com as credenciais de garçom
+![alt text](./Assets/image.png)
+
 - Você será redirecionado para a tela de listagem de pedidos
+![alt text](./Assets/image-1.png)
 
 ### 2. Criar um Novo Pedido
 - Clique no botão "Novo Pedido"
@@ -139,6 +142,7 @@ Sistema-restaurante-CShape/
   - Profissional Responsável (Cozinheiro ou Barman, conforme o tipo)
   - Itens do pedido
 - Clique em "Salvar Pedido"
+![alt text](./Assets/image-2.png)
 
 ### 3. Visualização por Perfil
 - **Cozinheiro**:
@@ -149,9 +153,13 @@ Sistema-restaurante-CShape/
   - Visualiza apenas pedidos do tipo "Bebida"
   - Atualiza o status do pedido (Em preparo, Pronto, Entregue)
 
+  ![alt text](./Assets/image-3.png)
+
 - **Garçom**:
   - Visualiza todos os pedidos tipo "Entregue"
   - Pode criar novos pedidos
+
+![alt text](./Assets/image-4.png)
 
 ### 4. Atualização de Status
 - Cada profissional pode atualizar o status dos pedidos de sua responsabilidade
@@ -167,6 +175,6 @@ Authorization: Bearer {seu_token_jwt}
 
 Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
 
-## Contribuição
+## Observações
 
-Contribuições são bem-vindas! Sinta-se à vontade para abrir issues e enviar pull requests.
+- O sistema ficou faltando algumas funcionalidade como cardápio devido alguma limitação do tempo do desenvolvedor. Qualquer dúvida ou sugestão, entre em contato com o desenvolvedor.
