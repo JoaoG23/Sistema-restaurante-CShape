@@ -76,7 +76,7 @@ namespace Sistema_Restaurante.Migrations
                 columns: new[] { "Id", "Descricao" },
                 values: new object[,]
                 {
-                    { 1, "Cliente" },
+                    { 1, "Garçom" },
                     { 2, "Cozinheiro" },
                     { 3, "Barman" }
                 }
@@ -87,12 +87,28 @@ namespace Sistema_Restaurante.Migrations
             migrationBuilder.InsertData(
                 table: "Usuarios",
                 columns: new[] { "Id", "NomeCompleto", "UsuarioLogin", "Senha", "IdTipoUsuario" },
-                values: new object[] {
-                    1,
-                    "Administrador do Sistema",
-                    "admin",
-                    "senha123", // Use hash na vida real!
-                    1 // Relacionado ao Id 1 (Administrador) de TipoUsuarios
+                values: new object[,] {
+                    { 
+                        1,
+                        "Jose Campos - Garçom",
+                        "jose",
+                        "$2a$11$Q/NCgBZEbjI6HxttfjGFTenUuX4VsUf7Ih96ZNqOsh/.jm788hJNW", // Use hash na vida real!
+                        1 // Relacionado ao Id 1 (Administrador) de TipoUsuarios
+                    },
+                    { 
+                        2,
+                        "Maria Silva - Cozinheiro",
+                        "maria",
+                        "$2a$11$Q/NCgBZEbjI6HxttfjGFTenUuX4VsUf7Ih96ZNqOsh/.jm788hJNW", // Use hash na vida real!
+                        2 // Relacionado ao Id 2 (Cozinheiro) de TipoUsuarios
+                    },
+                    { 
+                        3,
+                        "Pedro Oliveira - Barman",
+                        "pedro",
+                        "$2a$11$Q/NCgBZEbjI6HxttfjGFTenUuX4VsUf7Ih96ZNqOsh/.jm788hJNW", // Use hash na vida real!
+                        3 // Relacionado ao Id 3 (Barman) de TipoUsuarios
+                    }
                 }
             );
         }

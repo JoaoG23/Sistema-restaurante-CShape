@@ -7,9 +7,9 @@ Authorization: Bearer {{JWT_Token}}
 Content-Type: application/json
 
 {
-  "NomeCompleto": "Lucio Silva",
-  "UsuarioLogin": "lucio",
-  "Senha": "lucio",
+  "NomeCompleto": "Andreo",
+  "UsuarioLogin": "andreo",
+  "Senha": "admin",
   "IdTipoUsuario": 1
 }
 
