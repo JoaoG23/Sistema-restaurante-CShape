@@ -4,6 +4,7 @@ import {
   listarPedidosCozinha,
   type PedidoCozinha,
 } from "../../services/pedidosCozinhaService";
+
 import { getStatusBadgeClass } from "../../helpers/getStatusBadgeClass";
 
 export const Cozinha: React.FC = () => {
@@ -37,15 +38,9 @@ export const Cozinha: React.FC = () => {
 
   return (
     <div className="container mt-4">
-      <h1 className="mb-4">Pedidos da Cozinha</h1>
+      <h1 className="mb-4">Cozinha</h1>
 
       {loading && <p>Carregando pedidos...</p>}
-
-      {error && (
-        <div className="alert alert-danger" role="alert">
-          {error}
-        </div>
-      )}
 
       {!loading && !error && pedidos.length === 0 && (
         <p>Nenhum pedido encontrado.</p>
