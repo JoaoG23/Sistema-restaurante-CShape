@@ -1,6 +1,94 @@
 @Sistema_Restaurante_HostAddress = http://localhost:5070
+@JWT_Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6ImFuZ2VsbyIsInJvbGUiOiIzIiwianRpIjoiYTMxNzY3NTktZTkxYS00OTUxLWI1ZGQtYjMzYWY3YzU1ZWY3IiwibmJmIjoxNzYzMzg3NTkwLCJleHAiOjE3NjMzOTQ3OTAsImlhdCI6MTc2MzM4NzU5MH0.4TyPMFk1UgJGTTpnRcIe3bN0PzrA9lel_UFBA8-zl-s
 
-GET {{Sistema_Restaurante_HostAddress}}/weatherforecast/
-Accept: application/json
+### Criar novo usuário do tipo "Garçom"
+POST {{Sistema_Restaurante_HostAddress}}/api/Usuarios
+Authorization: Bearer {{JWT_Token}}
+Content-Type: application/json
 
-###
+{
+  "NomeCompleto": "Andreo",
+  "UsuarioLogin": "andreo",
+  "Senha": "admin",
+  "IdTipoUsuario": 1
+}
+
+### Listar um usuário específico
+GET {{Sistema_Restaurante_HostAddress}}/api/Usuarios/11
+Authorization: Bearer {{JWT_Token}}
+
+### Listar todos os usuários
+GET {{Sistema_Restaurante_HostAddress}}/api/Usuarios
+Authorization: Bearer {{JWT_Token}}
+
+### Atualizar um usuário existente
+PUT {{Sistema_Restaurante_HostAddress}}/api/Usuarios/11
+Content-Type: application/json
+Authorization: Bearer {{JWT_Token}}
+
+{
+  "id":11,
+  "NomeCompleto": "Otavio Silva",
+  "UsuarioLogin": "otavio",
+  "Senha": "otavio",
+  "IdTipoUsuario": 1
+}
+
+### Deletar um usuário
+DELETE {{Sistema_Restaurante_HostAddress}}/api/Usuarios/11
+Authorization: Bearer {{JWT_Token}}
+
+
+### Login de usuário
+POST {{Sistema_Restaurante_HostAddress}}/api/Autenticacao/login
+Content-Type: application/json
+
+{
+  "UsuarioLogin": "angelo",
+  "Senha": "angelo"
+}
+
+#### Pedidos
+### Listar todos os pedidos finalizados
+GET {{Sistema_Restaurante_HostAddress}}/api/Pedidos
+Authorization: Bearer {{JWT_Token}}
+
+### Criar novo pedido (Garçom)
+POST {{Sistema_Restaurante_HostAddress}}/api/Pedidos
+Content-Type: application/json
+Authorization: Bearer {{JWT_Token}}
+
+{
+  "Mesa": "A3",
+  "NomeSolicitante": "Maria Fernanda Rita",
+  "TipoPedido": "Prato",
+  "Quantidade": 1,
+  "StatusPedido": "Em preparo",
+  "IdUsuario": 8
+}
+
+### Cozinheiro - Listar pedidos do tipo "Prato"
+GET {{Sistema_Restaurante_HostAddress}}/api/Pedidos/cozinha
+Authorization: Bearer {{JWT_Token}}
+
+### Cozinheiro - Atualizar status de pedido (somente tipo "Prato")
+PUT {{Sistema_Restaurante_HostAddress}}/api/Pedidos/cozinha/11/status
+Content-Type: application/json
+Authorization: Bearer {{JWT_Token}}
+
+{
+  "StatusPedido": "Entregue"
+}
+
+### Barman - Listar seus pedidos do tipo "Bebida"
+GET {{Sistema_Restaurante_HostAddress}}/api/Pedidos/copa
+Authorization: Bearer {{JWT_Token}}
+
+### Barman - Atualizar status de seu pedido (somente tipo "Bebida")
+PUT {{Sistema_Restaurante_HostAddress}}/api/Pedidos/copa/11/status
+Content-Type: application/json
+Authorization: Bearer {{JWT_Token}}
+
+{
+  "StatusPedido": "Pronto"
+}

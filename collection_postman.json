@@ -1,0 +1,341 @@
+{
+  "info": {
+    "name": "Sistema Restaurante C#",
+    "description": "API para sistema de restaurante",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "endpoint",
+      "value": "http://localhost:5070",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6Impvc2UiLCJyb2xlIjoiMiIsImp0aSI6ImYxOThmOGMwLTMyYjAtNGFhZC05MWRiLTc4ZGY1MWRiNWMyYyIsIm5iZiI6MTc2MzQwNjA2NSwiZXhwIjoxNzYzNDEzMjY1LCJpYXQiOjE3NjM0MDYwNjV9.ccvMayvvbwBU4Xy5PLogpjOXRjLplYoxrbdZnGiX0-U",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Autenticação",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6ImFuZ2VsbyIsInJvbGUiOiIzIiwianRpIjoiYTMxNzY3NTktZTkxYS00OTUxLWI1ZGQtYjMzYWY3YzU1ZWY3IiwibmJmIjoxNzYzMzg3NTkwLCJleHAiOjE3NjMzOTQ3OTAsImlhdCI6MTc2MzM4NzU5MH0.4TyPMFk1UgJGTTpnRcIe3bN0PzrA9lel_UFBA8-zl-s"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "vscode-restclient"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"UsuarioLogin\": \"jose\",\n  \"Senha\": \"jose\"\n}"
+            },
+            "url": {
+              "raw": "{{endpoint}}/api/Autenticacao/login",
+              "host": ["{{endpoint}}"],
+              "path": ["api", "Autenticacao", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Usuários",
+      "item": [
+        {
+          "name": "Lista Usuarios",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{endpoint}}/api/Usuarios",
+              "host": ["{{endpoint}}"],
+              "path": ["api", "Usuarios"]
+            }
+          }
+        },
+        {
+          "name": "Obter Usuario",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{endpoint}}/api/Usuarios/1",
+              "host": ["{{endpoint}}"],
+              "path": ["api", "Usuarios", "1"]
+            }
+          }
+        },
+        {
+          "name": "Deletar Usuario",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{endpoint}}/api/Usuarios/1",
+              "host": ["{{endpoint}}"],
+              "path": ["api", "Usuarios", "1"]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Usuario",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n\t\"id\": 11,\n\t\"NomeCompleto\": \"Otavio Silva\",\n\t\"UsuarioLogin\": \"otavio\",\n\t\"Senha\": \"otavio\",\n\t\"IdTipoUsuario\": 1\n}"
+            },
+            "url": {
+              "raw": "{{endpoint}}/api/Usuarios/11",
+              "host": ["{{endpoint}}"],
+              "path": ["api", "Usuarios", "11"]
+            }
+          }
+        },
+        {
+          "name": "Criar Usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n\t\"NomeCompleto\": \"Andreo\",\n\t\"UsuarioLogin\": \"andreo\",\n\t\"Senha\": \"admin\",\n\t\"IdTipoUsuario\": 1\n}"
+            },
+            "url": {
+              "raw": "{{endpoint}}/api/Usuarios",
+              "host": ["{{endpoint}}"],
+              "path": ["api", "Usuarios"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pedidos",
+      "item": [
+        {
+          "name": "Garçom",
+          "item": [
+            {
+              "name": "Criar Pedido",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n\t\"NomeCompleto\": \"Andreo\",\n\t\"UsuarioLogin\": \"andreo\",\n\t\"Senha\": \"admin\",\n\t\"IdTipoUsuario\": 1\n}"
+                },
+                "url": {
+                  "raw": "{{endpoint}}/api/Pedidos",
+                  "host": ["{{endpoint}}"],
+                  "path": ["api", "Pedidos"]
+                }
+              }
+            },
+            {
+              "name": "Lista Pedidos Finalizados",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{endpoint}}/api/Pedidos",
+                  "host": ["{{endpoint}}"],
+                  "path": ["api", "Pedidos"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cozinheiro (Cozinha)",
+          "item": [
+            {
+              "name": "Atualizar Pedido Cozinha",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"StatusPedido\": \"Entregue\"\n}"
+                },
+                "url": {
+                  "raw": "{{endpoint}}/api/Pedidos/cozinha/12/status",
+                  "host": ["{{endpoint}}"],
+                  "path": ["api", "Pedidos", "cozinha", "12", "status"]
+                }
+              }
+            },
+            {
+              "name": "Lista Pedido Cozinha",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{endpoint}}/api/Pedidos/cozinha",
+                  "host": ["{{endpoint}}"],
+                  "path": ["api", "Pedidos", "cozinha"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Barman (Copa)",
+          "item": [
+            {
+              "name": "Atualizar Pedido Bebida",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"StatusPedido\": \"Entregue\"\n}"
+                },
+                "url": {
+                  "raw": "{{endpoint}}/api/Pedidos/copa/14/status",
+                  "host": ["{{endpoint}}"],
+                  "path": ["api", "Pedidos", "copa", "14", "status"]
+                }
+              }
+            },
+            {
+              "name": "Lista Pedido Bebida",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{endpoint}}/api/Pedidos/copa",
+                  "host": ["{{endpoint}}"],
+                  "path": ["api", "Pedidos", "copa"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Lista Pedidos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{endpoint}}/api/Pedidos",
+              "host": ["{{endpoint}}"],
+              "path": ["api", "Pedidos"]
+            }
+          }
+        },
+        {
+          "name": "Obter Pedido",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{endpoint}}/api/Pedidos/1",
+              "host": ["{{endpoint}}"],
+              "path": ["api", "Pedidos", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
