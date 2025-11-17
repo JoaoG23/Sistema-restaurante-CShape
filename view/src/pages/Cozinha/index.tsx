@@ -3,6 +3,8 @@ import { toast } from "react-toastify";
 import {
   listarPedidosCozinha,
   type PedidoCozinha,
+  atualizarStatusPedidoCozinha,
+  type StatusPedido,
 } from "../../services/pedidosCozinhaService";
 
 import { getStatusBadgeClass } from "../../helpers/getStatusBadgeClass";
@@ -11,6 +13,40 @@ export const Cozinha: React.FC = () => {
   const [pedidos, setPedidos] = useState<PedidoCozinha[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const [updatingId, setUpdatingId] = useState<number | null>(null);
+
+  const handleChangeStatus = async (
+    pedidoId: number,
+    novoStatus: StatusPedido
+  ): Promise<void> => {
+    try {
+      setUpdatingId(pedidoId);
+
+      const response = await atualizarStatusPedidoCozinha(
+        pedidoId,
+        novoStatus
+      );
+
+      setPedidos((prev) =>
+        prev.map((pedido) =>
+          pedido.id === response.id
+            ? { ...pedido, statusPedido: response.statusPedido }
+            : pedido
+        )
+      );
+
+      toast.success("Status do pedido atualizado com sucesso");
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error
+          ? err.message || "Falha ao atualizar status do pedido"
+          : "Falha ao atualizar status do pedido";
+
+      toast.error(message);
+    } finally {
+      setUpdatingId(null);
+    }
+  };
 
   useEffect(() => {
     const carregarPedidos = async () => {
@@ -57,6 +93,7 @@ export const Cozinha: React.FC = () => {
                 <th>Status</th>
                 <th>Quantidade</th>
                 <th>Cozinheiro</th>
+                <th>Ações</th>
               </tr>
             </thead>
             <tbody>
@@ -72,6 +109,23 @@ export const Cozinha: React.FC = () => {
                   </td>
                   <td>{pedido.quantidade}</td>
                   <td>{pedido.profissionalExecutor.nomeCompleto}</td>
+                  <td>
+                    <select
+                      className="form-select form-select-sm"
+                      value={pedido.statusPedido}
+                      disabled={updatingId === pedido.id}
+                      onChange={(event) =>
+                        handleChangeStatus(
+                          pedido.id,
+                          event.target.value as StatusPedido
+                        )
+                      }
+                    >
+                      <option value="Em preparo">Em preparo</option>
+                      <option value="Pronto">Pronto</option>
+                      <option value="Entregue">Entregue</option>
+                    </select>
+                  </td>
                 </tr>
               ))}
             </tbody>
