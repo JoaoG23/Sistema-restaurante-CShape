@@ -16,6 +16,7 @@ namespace Sistema_Restaurante.Models
 
         [MaxLength(50)]
         [Required(ErrorMessage = "O campo TipoPedido é obrigatório.")]
+        [AllowedValues("Prato", "Bebida")]
         public string TipoPedido { get; set; }
 
         [MaxLength(30)]

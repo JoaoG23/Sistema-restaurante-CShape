@@ -1,30 +1,172 @@
-# Sistema-restaurante-C-
-Desenvolver um sistema para restaurante que permita gerenciar pedidos de  maneira eficiente.
-dotnet --version
+# Sistema de Gerenciamento de Restaurante
 
-dotnet new webapi --use-controllers -o Sistema-Restaurante
+Sistema completo para gerenciamento de pedidos em restaurantes, com suporte a diferentes perfis de usuário (garçom, cozinha, bar e administração).
 
-dotnet add package Microsoft.EntityFrameworkCore --version 7.0.7
+## Pré-requisitos
 
-dotnet build
+- .NET 9.0 ou superior
+- Node.js 16.x ou superior
+- PostgreSQL 16 ou superior (Entity Framework Core)
+- Visual Studio 2022 ou VS Code
 
-dotnet tool install --global dotnet-ef --version 7.0.0
-dotnet ef --version
-dotnet ef migrations add Inicial
-dotnet ef database update
+## Instalação
 
-dotnet ef migrations list
+1. **Clonar o repositório**
+   ```bash
+   git clone https://github.com/JoaoG23/Sistema-restaurante-CShape.git
+   cd Sistema-restaurante-CShape
+   ```
 
-4. Limpar e Reconstruir (Clean and Rebuild)
-Após salvar o arquivo .csproj com as versões atualizadas, volte ao terminal e execute os seguintes comandos para garantir que o NuGet resolva os pacotes corretamente:
+2. **Configurar o banco de dados**
+   ```bash
+   # Instalar o Entity Framework Core globalmente (caso ainda não tenha)
+   dotnet tool install --global dotnet-ef
+   
+   # Aplicar as migrações do banco de dados
+   dotnet ef database update
+   ```
 
-dotnet restore
-dotnet clean
-dotnet build
+3. **Instalar dependências do frontend**
+   ```bash
+   cd View
+   npm install
+   ```
 
+## Como executar
 
-Como Voltar uma Versão (Downgrade)
+### Backend (API)
+```bash
+# Na raiz do projeto
+cd Sistema-Restaurante
+dotnet run
+```
 
-dotnet ef database update 20251113175056_Inicial
+### Frontend (Aplicação React)
+```bash
+# Na pasta View
+cd View
+npm run dev
+```
 
-dotnet ef database update 0
+A aplicação estará disponível em:
+- API: `http://localhost:5070`
+- Frontend: `http://localhost:5173`
+
+## Como usar a API
+
+A API segue o padrão RESTful e requer autenticação via JWT. Abaixo estão os principais endpoints disponíveis:
+
+### Autenticação
+- `POST /api/Autenticacao/login` - Realiza o login e retorna um token JWT
+
+### Usuários
+- `GET /api/Usuarios` - Lista todos os usuários (requer autenticação)
+- `POST /api/Usuarios` - Cria um novo usuário
+- `GET /api/Usuarios/{id}` - Obtém um usuário específico
+- `PUT /api/Usuarios/{id}` - Atualiza um usuário existente
+- `DELETE /api/Usuarios/{id}` - Remove um usuário
+
+### Pedidos
+- `GET /api/Pedidos` - Lista todos os pedidos finalizados
+- `POST /api/Pedidos` - Cria um novo pedido
+- `GET /api/Pedidos/cozinha` - Lista pedidos do tipo "Prato" (para cozinha)
+- `PUT /api/Pedidos/cozinha/{id}/status` - Atualiza status de pedido da cozinha
+- `GET /api/Pedidos/copa` - Lista pedidos do tipo "Bebida" (para o bar)
+- `PUT /api/Pedidos/copa/{id}/status` - Atualiza status de pedido do bar
+
+## 🚀 Testando a API com Postman
+
+O projeto inclui um arquivo `collection_postman.json` com todos os endpoints configurados para facilitar os testes da API.
+
+### Como importar a collection no Postman
+
+1. **Baixe o Postman** (caso ainda não tenha instalado):
+   - Acesse [Postman Download](https://www.postman.com/downloads/)
+   - Siga as instruções de instalação para o seu sistema operacional
+
+2. **Importe a collection**:
+   - Abra o Postman
+   - Clique em "Import" no canto superior esquerdo
+   - Selecione a opção "Upload Files"
+   - Navegue até a pasta do projeto e selecione o arquivo `collection_postman.json`
+   - Clique em "Import"
+
+3. **Configurando as variáveis de ambiente (opcional)**:
+   - A collection já vem com uma variável `endpoint` configurada para `http://localhost:5070`
+   - Se sua API estiver rodando em uma porta diferente, você pode atualizar esta variável:
+     1. Clique em "Environments" no painel esquerdo
+     2. Selecione "Globals"
+     3. Atualize o valor da variável `endpoint` conforme necessário
+
+4. **Testando os endpoints**:
+   - Expanda a collection "Sistema Restaurante C#"
+   - Selecione qualquer requisição
+   - O token JWT será automaticamente incluído nas requisições que necessitam de autenticação
+   - Basta clicar em "Send" para testar cada endpoint
+
+## Estrutura do Projeto
+
+```
+Sistema-restaurante-CShape/
+├── Controllers/       # Controladores da API
+├── Data/              # Contexto do banco de dados e configurações
+├── Dtos/              # Objetos de transferência de dados
+├── Enums/             # Enumeradores do sistema
+├── Models/            # Modelos de domínio
+├── Services/          # Lógica de negócios e serviços
+└── View/              # Frontend React
+    ├── src/
+    │   ├── components/  # Componentes reutilizáveis
+    │   ├── pages/       # Páginas da aplicação
+    │   ├── services/    # Serviços de API
+    │   └── ...
+    └── package.json
+```
+
+## 🔄 Fluxo de Uso
+
+### 1. Login como Garçom
+- Acesse a aplicação em `http://localhost:5173`
+- Faça login com as credenciais de garçom
+- Você será redirecionado para a tela de listagem de pedidos
+
+### 2. Criar um Novo Pedido
+- Clique no botão "Novo Pedido"
+- Preencha os campos obrigatórios:
+  - Nome do Cliente
+  - Número da Mesa
+  - Tipo de Pedido (Prato ou Bebida)
+  - Profissional Responsável (Cozinheiro ou Barman, conforme o tipo)
+  - Itens do pedido
+- Clique em "Salvar Pedido"
+
+### 3. Visualização por Perfil
+- **Cozinheiro**:
+  - Visualiza apenas pedidos do tipo "Prato"
+  - Atualiza o status do pedido (Em preparo, Pronto, Entregue)
+
+- **Barman**:
+  - Visualiza apenas pedidos do tipo "Bebida"
+  - Atualiza o status do pedido (Em preparo, Pronto, Entregue)
+
+- **Garçom**:
+  - Visualiza todos os pedidos tipo "Entregue"
+  - Pode criar novos pedidos
+
+### 4. Atualização de Status
+- Cada profissional pode atualizar o status dos pedidos de sua responsabilidade
+
+## 🔐 Autenticação
+
+A autenticação é feita via JWT. Inclua o token nas requisições no header:
+```
+Authorization: Bearer {seu_token_jwt}
+```
+
+## Licença
+
+Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+
+## Contribuição
+
+Contribuições são bem-vindas! Sinta-se à vontade para abrir issues e enviar pull requests.

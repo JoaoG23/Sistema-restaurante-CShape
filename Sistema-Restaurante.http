@@ -81,11 +81,11 @@ Authorization: Bearer {{JWT_Token}}
 }
 
 ### Barman - Listar seus pedidos do tipo "Bebida"
-GET {{Sistema_Restaurante_HostAddress}}/api/Pedidos/barman
+GET {{Sistema_Restaurante_HostAddress}}/api/Pedidos/copa
 Authorization: Bearer {{JWT_Token}}
 
 ### Barman - Atualizar status de seu pedido (somente tipo "Bebida")
-PUT {{Sistema_Restaurante_HostAddress}}/api/Pedidos/barman/11/status
+PUT {{Sistema_Restaurante_HostAddress}}/api/Pedidos/copa/11/status
 Content-Type: application/json
 Authorization: Bearer {{JWT_Token}}
 
