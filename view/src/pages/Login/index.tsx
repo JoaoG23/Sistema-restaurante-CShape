@@ -58,12 +58,23 @@ export const Login = () => {
         <div className="col-md-6">
           <div className="card">
             <div className="card-body">
-              <h3 className="text-center mb-4">Sistema Restaurante</h3>
-              <h2 className="card-title text-center mb-4">Login</h2>
+              <h3 className="text-center mb-4">
+                <span className="me-2">
+                  <i className="bi bi-shop" />
+                </span>
+                Sistema Restaurante
+              </h3>
+              <h2 className="card-title text-center mb-4">
+        
+                Login
+              </h2>
 
               <form onSubmit={handleSubmit(onSubmit)} noValidate>
                 <div className="mb-2">
                   <label htmlFor="usuarioLogin" className="form-label">
+                    <span className="me-1">
+                      <i className="bi bi-person" />
+                    </span>
                     Usuário
                   </label>
                   <input
@@ -85,6 +96,9 @@ export const Login = () => {
 
                 <div className="mb-2">
                   <label htmlFor="senha" className="form-label">
+                    <span className="me-1">
+                      <i className="bi bi-lock" />
+                    </span>
                     Senha
                   </label>
                   <input
@@ -115,6 +129,9 @@ export const Login = () => {
                   className="btn btn-danger w-100 mb-3"
                   disabled={isSubmitting}
                 >
+                  <span className="me-2">
+                    <i className="bi bi-box-arrow-in-right" />
+                  </span>
                   {isSubmitting ? "Entrando..." : "Login"}
                 </button>
               </form>
