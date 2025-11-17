@@ -1,5 +1,5 @@
 @Sistema_Restaurante_HostAddress = http://localhost:5070
-@JWT_Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6ImFuZ2VsbyIsInJvbGUiOiIzIiwianRpIjoiMGI4MzBlMTMtYTQ2ZS00Zjg1LTlhOWMtY2YwMjMzYTAwMGFkIiwibmJmIjoxNzYzMzgzODc4LCJleHAiOjE3NjMzOTEwNzgsImlhdCI6MTc2MzM4Mzg3OH0.DzOYJVkhVjhvpwZAVCIogb47mSqU80MR8A3AvWbcpXY
+@JWT_Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6ImFuZ2VsbyIsInJvbGUiOiIzIiwianRpIjoiYTMxNzY3NTktZTkxYS00OTUxLWI1ZGQtYjMzYWY3YzU1ZWY3IiwibmJmIjoxNzYzMzg3NTkwLCJleHAiOjE3NjMzOTQ3OTAsImlhdCI6MTc2MzM4NzU5MH0.4TyPMFk1UgJGTTpnRcIe3bN0PzrA9lel_UFBA8-zl-s
 
 ### Criar novo usuário do tipo "Garçom"
 POST {{Sistema_Restaurante_HostAddress}}/api/Usuarios
@@ -57,8 +57,8 @@ Content-Type: application/json
 Authorization: Bearer {{JWT_Token}}
 
 {
-  "Mesa": "A2",
-  "NomeSolicitante": "Marciano",
+  "Mesa": "A3",
+  "NomeSolicitante": "Maria Fernanda Rita",
   "TipoPedido": "Prato",
   "Quantidade": 1,
   "StatusPedido": "Em preparo",

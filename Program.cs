@@ -35,6 +35,9 @@ builder.Services.AddScoped<ITokenService, TokenService>();
 // Registrar serviços de autenticação
 builder.Services.AddScoped<IAuthService, AuthService>();
 
+// Registrar serviços de pedidos
+builder.Services.AddScoped<IPedidoService, PedidoService>();
+
 
 // Token JWT
 var key = Encoding.ASCII.GetBytes("MinhaChaveSecretaSuperSegura123!@#");

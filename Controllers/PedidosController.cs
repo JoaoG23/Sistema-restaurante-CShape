@@ -1,9 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
-using Sistema_Restaurante.Data;
-using Sistema_Restaurante.Models;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 using Sistema_Restaurante.Dtos;
+using Sistema_Restaurante.Models;
+using Sistema_Restaurante.Services.Interfaces;
 
 namespace Sistema_Restaurante.Controllers
 {
@@ -12,11 +11,11 @@ namespace Sistema_Restaurante.Controllers
     [Authorize]
     public class PedidosController : ControllerBase
     {
-        private readonly AppDbContext _appDbContext;
+        private readonly IPedidoService _pedidoService;
 
-        public PedidosController(AppDbContext appDbContext)
+        public PedidosController(IPedidoService pedidoService)
         {
-            _appDbContext = appDbContext;
+            _pedidoService = pedidoService;
         }
 
         [HttpPost]
@@ -27,87 +26,32 @@ namespace Sistema_Restaurante.Controllers
                 return BadRequest(ModelState);
             }
 
-            var usuario = await _appDbContext.Usuarios
-                .Include(u => u.TipoUsuario)
-                .FirstOrDefaultAsync(u => u.Id == pedido.IdUsuario);
-
-            if (usuario == null)
+            try
             {
-                return BadRequest("Usuário associado não encontrado.");
+                var response = await _pedidoService.CriarPedidoAsync(pedido);
+                return CreatedAtAction(nameof(ObterPedido), new { id = ((dynamic)response).Id }, response);
             }
-
-            // Validação: Apenas Barman pode criar pedidos do tipo "Bebida"
-            bool isPedidoBebida = pedido.TipoPedido.ToLower() == "bebida";
-            if (isPedidoBebida)
+            catch (KeyNotFoundException ex)
             {
-                bool isNotBarman = usuario.IdTipoUsuario != 3;
-                if (isNotBarman) // 3 = Barman
-                {
-                    return BadRequest("Apenas Barman pode realizar pedidos do tipo 'Bebida'.");
-                }
+                return BadRequest(ex.Message);
             }
-
-            bool isPedidoPrato = pedido.TipoPedido.ToLower() == "prato";
-            if (isPedidoPrato)
+            catch (UnauthorizedAccessException ex)
             {
-                bool isNotCozinheiro = usuario.IdTipoUsuario != 2;
-                if (isNotCozinheiro) // 2 = Cozinheiro
-                {
-                    return BadRequest("Apenas Cozinheiro pode realizar pedidos do tipo 'Prato'.");
-                }
+                return BadRequest(ex.Message);
             }
-
-            _appDbContext.Pedidos.Add(pedido);
-            await _appDbContext.SaveChangesAsync();
-
-            var response = new
-            {
-                pedido.Id,
-                pedido.Mesa,
-                pedido.TipoPedido,
-                pedido.Quantidade,
-                pedido.StatusPedido,
-                pedido.IdUsuario
-            };
-
-            return CreatedAtAction(nameof(ObterPedido), new { id = pedido.Id }, response);
         }
 
         [HttpGet]
         public async Task<IActionResult> ObterPedidosFinalizados()
         {
-            var pedidos = await _appDbContext.Pedidos
-                .Where(p => p.StatusPedido == "Entregue")
-                .Select(p => new
-                {
-                    p.Id,
-                    p.Mesa,
-                    cliente = p.NomeSolicitante,
-                    p.TipoPedido,
-                    p.StatusPedido,
-                    p.Quantidade,
-                    profissionalExecutor = new
-                    {
-                        p.Usuario.NomeCompleto,
-                        profissao = new
-                        {
-                            p.Usuario.TipoUsuario.Descricao
-                        }
-                    }
-                })
-                .ToListAsync();
-
+            var pedidos = await _pedidoService.ObterPedidosFinalizadosAsync();
             return Ok(pedidos);
         }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> ObterPedido(int id)
         {
-            var pedido = await _appDbContext.Pedidos
-                .Include(p => p.Usuario)
-                    .ThenInclude(u => u.TipoUsuario)
-                .FirstOrDefaultAsync(p => p.Id == id);
-
+            var pedido = await _pedidoService.ObterPedidoPorIdAsync(id);
             if (pedido == null)
             {
                 return NotFound("Pedido não encontrado.");
@@ -121,30 +65,7 @@ namespace Sistema_Restaurante.Controllers
         [Authorize(Roles = "2")]
         public async Task<IActionResult> ObterPedidosParaCozinheiro()
         {
-            var pedidos = await _appDbContext.Pedidos
-                .Where(p => p.TipoPedido.ToLower() == "prato")
-                .Select(p => new
-                {
-                    p.Id,
-                    p.Mesa,
-                    cliente = p.NomeSolicitante,
-                    p.TipoPedido,
-                    p.StatusPedido,
-                    p.Quantidade,
-                    p.IdUsuario,
-                    profissionalExecutor = new
-                    {
-                        p.Usuario.Id,
-                        p.Usuario.NomeCompleto,
-                        p.Usuario.IdTipoUsuario,
-                        profissao = new
-                        {
-                            p.Usuario.TipoUsuario.Descricao
-                        }
-                    }
-                })
-                .ToListAsync();
-
+            var pedidos = await _pedidoService.ObterPedidosCozinhaAsync();
             return Ok(pedidos);
         }
 
@@ -156,17 +77,19 @@ namespace Sistema_Restaurante.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            var pedido = await _appDbContext.Pedidos.FindAsync(id);
-            if (pedido == null)
-                return NotFound("Pedido não encontrado.");
-
-            if (!pedido.TipoPedido.Equals("Prato"))
-                return Forbid("Cozinheiro só pode atualizar pedidos do tipo 'Prato'.");
-
-            pedido.StatusPedido = dto.StatusPedido;
-            await _appDbContext.SaveChangesAsync();
-
-            return Ok(new { pedido.Id, pedido.StatusPedido });
+            try
+            {
+                var resultado = await _pedidoService.AtualizarStatusCozinhaAsync(id, dto);
+                return Ok(resultado);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return Forbid(ex.Message);
+            }
         }
 
         // BARMAN: ver apenas os próprios pedidos do tipo "Bebida"
@@ -174,35 +97,11 @@ namespace Sistema_Restaurante.Controllers
         [Authorize(Roles = "3")]
         public async Task<IActionResult> ObterPedidosParaBarman()
         {
-
-            var pedidos = await _appDbContext.Pedidos
-                .Where(p => p.TipoPedido.ToLower() == "bebida")
-                .Select(p => new
-                {
-                    p.Id,
-                    p.Mesa,
-                    cliente = p.NomeSolicitante,
-                    p.TipoPedido,
-                    p.StatusPedido,
-                    p.Quantidade,
-                    p.IdUsuario,
-                    profissionalExecutor = new
-                    {
-                        p.Usuario.Id,
-                        p.Usuario.NomeCompleto,
-                        p.Usuario.IdTipoUsuario,
-                        profissao = new
-                        {
-                            p.Usuario.TipoUsuario.Descricao
-                        }
-                    }
-                })
-                .ToListAsync();
-
+            var pedidos = await _pedidoService.ObterPedidosCopaAsync();
             return Ok(pedidos);
         }
 
-        // BARMAN: atualizar status apenas dos próprios pedidos do tipo "Bebida"
+        // BARMAN: atualizar status apenas para pedidos do tipo "Bebida"
         [HttpPut("copa/{id}/status")]
         [Authorize(Roles = "3")]
         public async Task<IActionResult> AtualizarStatusPorBarman(int id, [FromBody] UpdatePedidoStatusDto dto)
@@ -210,26 +109,19 @@ namespace Sistema_Restaurante.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            var username = User?.Identity?.Name;
-            if (string.IsNullOrEmpty(username)) return Forbid();
-
-            var usuario = await _appDbContext.Usuarios.FirstOrDefaultAsync(u => u.UsuarioLogin == username);
-            if (usuario == null) return Forbid();
-
-            var pedido = await _appDbContext.Pedidos.FindAsync(id);
-            if (pedido == null)
-                return NotFound("Pedido não encontrado.");
-
-            if (!pedido.TipoPedido.Equals("Bebida"))
-                return Forbid("Barman só pode atualizar pedidos do tipo 'Bebida'.");
-
-            if (pedido.IdUsuario != usuario.Id)
-                return Forbid("Barman só pode atualizar seus próprios pedidos.");
-
-            pedido.StatusPedido = dto.StatusPedido;
-            await _appDbContext.SaveChangesAsync();
-
-            return Ok(new { pedido.Id, pedido.StatusPedido });
+            try
+            {
+                var resultado = await _pedidoService.AtualizarStatusCopaAsync(id, dto);
+                return Ok(resultado);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return Forbid(ex.Message);
+            }
         }
 
     }
