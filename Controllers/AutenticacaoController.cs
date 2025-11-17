@@ -1,9 +1,6 @@
-
 using Microsoft.AspNetCore.Mvc;
-using Sistema_Restaurante.Data;
-using Microsoft.EntityFrameworkCore;
-using Sistema_Restaurante.Utils;
 using Sistema_Restaurante.Dtos;
+using Sistema_Restaurante.Services.Interfaces;
 
 namespace Sistema_Restaurante.Controllers
 {
@@ -11,15 +8,11 @@ namespace Sistema_Restaurante.Controllers
     [Route("api/[controller]")]
     public class AutenticacaoController : ControllerBase
     {
-        private readonly AppDbContext _appDbContext;
-        private readonly Criptografador _criptografador;
-        private readonly ITokenService _tokenService;
+        private readonly IAuthService _authService;
 
-        public AutenticacaoController(AppDbContext appDbContext, Criptografador criptografador, ITokenService tokenService)
+        public AutenticacaoController(IAuthService authService)
         {
-            _appDbContext = appDbContext;
-            _criptografador = criptografador;
-            _tokenService = tokenService;
+            _authService = authService;
         }
 
         [HttpPost("login")]
@@ -30,45 +23,15 @@ namespace Sistema_Restaurante.Controllers
                 return BadRequest(ModelState);
             }
 
-            // Verificar se o usuário existe no sistema
-            var usuario = await _appDbContext.Usuarios
-                .Include(u => u.TipoUsuario)
-                .FirstOrDefaultAsync(u => u.UsuarioLogin == loginRequest.UsuarioLogin);
-
-
-            if (usuario == null)
+            try
             {
-                return Unauthorized(new { mensagem = "Usuário ou senha inválidos." });
+                var response = await _authService.AutenticarUsuarioAsync(loginRequest);
+                return Ok(response);
             }
-
-            // Validar se a senha está correta
-            if (!_criptografador.VerificarSenha(loginRequest.Senha, usuario.Senha))
+            catch (UnauthorizedAccessException ex)
             {
-                return Unauthorized(new { mensagem = "Usuário ou senha inválidos." });
+                return Unauthorized(new { mensagem = ex.Message });
             }
-
-            var tokenJwt = _tokenService.GenerateToken(usuario.UsuarioLogin, usuario.TipoUsuario.Id.ToString());
-
-            // Retornar dados do usuário autenticado (sem a senha)
-            var response = new
-            {
-                tokenJwt,
-                mensagem = "Login realizado com sucesso!",
-                usuario = new
-                {
-                    usuario.Id,
-                    usuario.NomeCompleto,
-                    usuario.UsuarioLogin,
-                    usuario.IdTipoUsuario,
-                    tipoUsuario = new
-                    {
-                        usuario.TipoUsuario.Id,
-                        usuario.TipoUsuario.Descricao
-                    }
-                }
-            };
-
-            return Ok(response);
         }
 
     }

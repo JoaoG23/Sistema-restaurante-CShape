@@ -6,6 +6,10 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 
+// ADICIONE ESTES USING
+using Sistema_Restaurante.Services.Interfaces;
+using Sistema_Restaurante.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -27,6 +31,9 @@ builder.Services.AddScoped<Criptografador>();
 
 // Registrar TokenService para injeção de dependência via interface
 builder.Services.AddScoped<ITokenService, TokenService>();
+
+// Registrar serviços de autenticação
+builder.Services.AddScoped<IAuthService, AuthService>();
 
 
 // Token JWT
