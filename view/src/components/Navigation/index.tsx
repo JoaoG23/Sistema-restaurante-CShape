@@ -4,12 +4,15 @@ import { useAuth } from "../../contexts/useAuth";
 export const Navigation = () => {
   const location = useLocation();
 
-  const { logout } = useAuth();
+  const { logout, user } = useAuth();
 
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-danger">
       <div className="container">
         <Link className="navbar-brand" to="/">
+          <span className="me-2">
+            <i className="bi bi-shop" />
+          </span>
           Sistema Restaurante
         </Link>
 
@@ -27,26 +30,22 @@ export const Navigation = () => {
             <li className="nav-item">
               <Link
                 className={`nav-link ${
-                  location.pathname === "/logged/home" ? "active" : ""
-                }`}
-                to="/logged/home"
-              >
-                Pedidos
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link
-                className={`nav-link ${
-                  location.pathname === "/logged/home" ? "active" : ""
+                  location.pathname === "/logged/usuario" ? "active" : ""
                 }`}
                 to="/logged/usuario"
               >
-                Usuário
+                <span className="me-2">
+                  <i className="bi bi-person-circle" />
+                </span>
+                {user?.nomeCompleto}
               </Link>
             </li>
             <li className="nav-item" role="button" onClick={() => logout()}>
               <Link className="nav-link" to="/">
-                Logout
+                <span className="me-2">
+                  <i className="bi bi-box-arrow-right" />
+                </span>
+                Sair
               </Link>
             </li>
           </ul>
