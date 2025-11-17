@@ -66,12 +66,12 @@ GET {{Sistema_Restaurante_HostAddress}}/api/Pedidos/cozinha
 Authorization: Bearer {{JWT_Token}}
 
 ### Cozinheiro - Atualizar status de pedido (somente tipo "Prato")
-PUT {{Sistema_Restaurante_HostAddress}}/api/Pedidos/cozinheiro/11/status
+PUT {{Sistema_Restaurante_HostAddress}}/api/Pedidos/cozinha/11/status
 Content-Type: application/json
 Authorization: Bearer {{JWT_Token}}
 
 {
-  "StatusPedido": "Pronto"
+  "StatusPedido": "Entregue"
 }
 
 ### Barman - Listar seus pedidos do tipo "Bebida"
