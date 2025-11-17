@@ -7,14 +7,14 @@ Authorization: Bearer {{JWT_Token}}
 Content-Type: application/json
 
 {
-  "NomeCompleto": "João Carlos",
-  "UsuarioLogin": "joao",
-  "Senha": "joao",
+  "NomeCompleto": "Lucio Silva",
+  "UsuarioLogin": "lucio",
+  "Senha": "lucio",
   "IdTipoUsuario": 1
 }
 
 ### Listar um usuário específico
-GET {{Sistema_Restaurante_HostAddress}}/api/Usuarios/8
+GET {{Sistema_Restaurante_HostAddress}}/api/Usuarios/11
 Authorization: Bearer {{JWT_Token}}
 
 ### Listar todos os usuários
@@ -22,11 +22,12 @@ GET {{Sistema_Restaurante_HostAddress}}/api/Usuarios
 Authorization: Bearer {{JWT_Token}}
 
 ### Atualizar um usuário existente
-PUT {{Sistema_Restaurante_HostAddress}}/api/Usuarios/1
+PUT {{Sistema_Restaurante_HostAddress}}/api/Usuarios/11
 Content-Type: application/json
+Authorization: Bearer {{JWT_Token}}
 
 {
-  "id":1,
+  "id":11,
   "NomeCompleto": "Otavio Silva",
   "UsuarioLogin": "otavio",
   "Senha": "otavio",
@@ -34,7 +35,8 @@ Content-Type: application/json
 }
 
 ### Deletar um usuário
-DELETE {{Sistema_Restaurante_HostAddress}}/api/Usuarios/1
+DELETE {{Sistema_Restaurante_HostAddress}}/api/Usuarios/11
+Authorization: Bearer {{JWT_Token}}
 
 
 ### Login de usuário

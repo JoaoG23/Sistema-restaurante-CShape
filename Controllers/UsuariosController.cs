@@ -1,9 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
-using Sistema_Restaurante.Data;
-using Sistema_Restaurante.Models;
-using Microsoft.EntityFrameworkCore;
-using Sistema_Restaurante.Utils;
 using Microsoft.AspNetCore.Authorization;
+using Sistema_Restaurante.Models;
+using Sistema_Restaurante.Services.Interfaces;
 
 namespace Sistema_Restaurante.Controllers
 {
@@ -12,98 +10,78 @@ namespace Sistema_Restaurante.Controllers
     [Authorize] 
     public class UsuariosController : ControllerBase
     {
-        private readonly AppDbContext _appDbContext;
-        private readonly Criptografador _criptografador;
+        private readonly IUsuarioService _usuarioService;
 
-        public UsuariosController(AppDbContext appDbContext, Criptografador criptografador)
+        public UsuariosController(IUsuarioService usuarioService)
         {
-            _appDbContext = appDbContext;
-            _criptografador = criptografador;
+            _usuarioService = usuarioService;
         }
         [HttpPost]
         public async Task<IActionResult> CriarUsuario([FromBody] Usuario usuario)
         {
-
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
-            // Verificar se o usuário ja existe no banco de dados
-            var usuarioExistente = await _appDbContext.Usuarios
-                .FirstOrDefaultAsync(u => u.UsuarioLogin == usuario.UsuarioLogin);
-                
-            var existeUsuarioNoBanco = usuarioExistente != null;
-            if (existeUsuarioNoBanco)
+
+            try
             {
-                return BadRequest("Usuário ja cadastrado.");
+                var usuarioCriado = await _usuarioService.CriarUsuarioAsync(usuario);
+                return CreatedAtAction(nameof(ObterUsuario), new { id = usuarioCriado.Id }, usuarioCriado);
             }
-
-            /// Criptografa a senha antes de salvar no banco de dados
-            usuario.Senha = _criptografador.GerarHashSenha(usuario.Senha);
-
-            _appDbContext.Usuarios.Add(usuario);
-            await _appDbContext.SaveChangesAsync();
-            return CreatedAtAction(nameof(ObterUsuario), new { id = usuario.Id }, usuario);
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
 
 
         [HttpGet]
         public async Task<IActionResult> ObterUsuarios()
         {
-            var usuarios = await _appDbContext.Usuarios
-                .Include(u => u.TipoUsuario)
-                .ToListAsync();
+            var usuarios = await _usuarioService.ObterUsuariosAsync();
             return Ok(usuarios);
         }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> ObterUsuario(int id)
         {
-            var usuario = await _appDbContext.Usuarios
-                .Include(u => u.TipoUsuario)
-                .FirstOrDefaultAsync(u => u.Id == id);
+            var usuario = await _usuarioService.ObterUsuarioPorIdAsync(id);
             if (usuario == null)
             {
-                return NotFound("Usuario não encontrado.");
+                return NotFound("Usuário não encontrado.");
             }
             return Ok(usuario);
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> AtualizarUsuario(int id, [FromBody] Usuario UsuarioAtualizado)
+        public async Task<IActionResult> AtualizarUsuario(int id, [FromBody] Usuario usuarioAtualizado)
         {
-
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
-            var usuarioExistente = await _appDbContext.Usuarios.FindAsync(id);
-            var usuarioNaoEncontrado = usuarioExistente == null;
-            if (usuarioNaoEncontrado)
+
+            try
             {
-                return NotFound("Usuario não encontrado.");
+                var usuarioAtualizadoResult = await _usuarioService.AtualizarUsuarioAsync(id, usuarioAtualizado);
+                return Ok(usuarioAtualizadoResult);
             }
-
-
-            _appDbContext.Entry(usuarioExistente).CurrentValues.SetValues(UsuarioAtualizado);
-            await _appDbContext.SaveChangesAsync();
-
-            return StatusCode(201, usuarioExistente);
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
         }
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeletarUsuario(int id)
         {
-            var usuarioExistente = await _appDbContext.Usuarios.FindAsync(id);
-            var usuarioNaoEncontrado = usuarioExistente == null;
-            if (usuarioNaoEncontrado)
+            var sucesso = await _usuarioService.DeletarUsuarioAsync(id);
+            if (!sucesso)
             {
-                return NotFound("Usuario não encontrado.");
+                return NotFound("Usuário não encontrado.");
             }
 
-            _appDbContext.Usuarios.Remove(usuarioExistente);
-            await _appDbContext.SaveChangesAsync();
-
-            return Ok("Usuario deletado com sucesso.");
+            return Ok("Usuário deletado com sucesso.");
         }
     }
 }
