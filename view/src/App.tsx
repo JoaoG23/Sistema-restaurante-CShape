@@ -1,3 +1,6 @@
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 import { Routes, Route } from "react-router-dom";
 import { Navigation } from "./components/Navigation";
 import { Login } from "./pages/Login";
@@ -7,9 +10,8 @@ import { Cozinha } from "./pages/Cozinha";
 import { Copa } from "./pages/Copa";
 import { Usuario } from "./pages/Usuario";
 import { PedidosGarcom } from "./pages/PedidosGarcom";
+import { CriarPedido } from "./pages/CriarPedido";
 
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 
 type Props = {
   children?: React.ReactNode | React.ReactNode[];
@@ -36,6 +38,16 @@ function App() {
               <PrivateRoute allowedRoleIds={[2]} redirectTo="/">
                 <Layout>
                   <Cozinha />
+                </Layout>
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="criar_pedido"
+            element={
+              <PrivateRoute allowedRoleIds={[1]} redirectTo="/">
+                <Layout>
+                  <CriarPedido />
                 </Layout>
               </PrivateRoute>
             }

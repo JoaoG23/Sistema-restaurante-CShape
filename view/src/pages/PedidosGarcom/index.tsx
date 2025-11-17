@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 import {
   listarPedidosEntregues,
   type PedidoGarcom,
@@ -7,6 +8,7 @@ import {
 import { getStatusBadgeClass } from "../../helpers/getStatusBadgeClass";
 
 export const PedidosGarcom: React.FC = () => {
+  const navigate = useNavigate();
   const [pedidos, setPedidos] = useState<PedidoGarcom[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -37,7 +39,16 @@ export const PedidosGarcom: React.FC = () => {
 
   return (
     <div className="container mt-4">
-      <h1 className="mb-4">Garçom - Pedidos Finalizados</h1>
+      <div className="d-flex justify-content-between align-items-center mb-4">
+        <h1 className="mb-0">Garçom - Pedidos Finalizados</h1>
+        <button
+          className="btn btn-secondary"
+          onClick={() => navigate("/logged/criar_pedido")}
+        >
+          <i className="bi bi-plus-circle me-1"></i>
+          Novo Pedido
+        </button>
+      </div>
 
       {loading && <p>Carregando pedidos...</p>}
 
