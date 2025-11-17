@@ -1,9 +1,9 @@
 import { Routes, Route } from "react-router-dom";
 import { Navigation } from "./components/Navigation";
-import { Footer } from "./components/Footer";
 import { Login } from "./pages/Login";
 import { NotFound } from "./pages/NotFound";
 import { PrivateRoute } from "./components/PrivateRoute";
+import { Cozinha } from "./pages/Cozinha";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -15,15 +15,12 @@ const Layout: React.FC<Props> = ({ children }) => {
   return (
     <main className="">
       <Navigation />
-      <section className="flex-grow-1">{children}</section>
-      <Footer />
+      <section className="flex-grow-1 container h-39">{children}</section>
     </main>
   );
 };
 
 function App() {
-  // const { isAuthenticated } = useAuth();
-
   return (
     <>
       <Routes>
@@ -34,7 +31,7 @@ function App() {
             element={
               <PrivateRoute allowedRoleIds={[2]} redirectTo="/">
                 <Layout>
-                  <h1>Cozinha</h1>
+                  <Cozinha />
                 </Layout>
               </PrivateRoute>
             }

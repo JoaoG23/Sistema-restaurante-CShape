@@ -1,5 +1,5 @@
 @Sistema_Restaurante_HostAddress = http://localhost:5070
-@JWT_Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6Impvc2UiLCJyb2xlIjoiMiIsImp0aSI6IjgwODg4YmYxLTI4MGQtNGQ4My04ODBiLTY1MjAyZGE1NzNiMSIsIm5iZiI6MTc2MzI0OTcyMSwiZXhwIjoxNzYzMjU2OTIxLCJpYXQiOjE3NjMyNDk3MjF9.ux_2H54eInwfRmxrRBjAyVfKcaPltWZbO9tKTZN04ME
+@JWT_Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6Impvc2UiLCJyb2xlIjoiMiIsImp0aSI6ImY1ZGVkNmU0LThlNjktNDQzZi05NDlhLTk2M2NmMzhlOTk1YiIsIm5iZiI6MTc2MzMzODU3NCwiZXhwIjoxNzYzMzQ1Nzc0LCJpYXQiOjE3NjMzMzg1NzR9.wgya2Z0s8Ls8zWy3G3zK-OuYpReaPr5zeKlsAY662IU
 
 ### Criar novo usuário do tipo "Garçom"
 POST {{Sistema_Restaurante_HostAddress}}/api/Usuarios
@@ -62,7 +62,7 @@ Authorization: Bearer {{JWT_Token}}
 }
 
 ### Cozinheiro - Listar pedidos do tipo "Prato"
-GET {{Sistema_Restaurante_HostAddress}}/api/Pedidos/cozinheiro
+GET {{Sistema_Restaurante_HostAddress}}/api/Pedidos/cozinha
 Authorization: Bearer {{JWT_Token}}
 
 ### Cozinheiro - Atualizar status de pedido (somente tipo "Prato")
