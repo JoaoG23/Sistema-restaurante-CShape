@@ -1,5 +1,5 @@
 import { createContext } from "react";
-import type { UsuarioAutenticado } from "../../services/authService";
+import type { LoginResponse, UsuarioAutenticado } from "../../services/authService";
 
 export type AuthContextValue = {
   user: UsuarioAutenticado | null;
@@ -8,10 +8,9 @@ export type AuthContextValue = {
   roleId: number | null;
   hasRoleId: (roleId: number) => boolean;
   hasAnyRoleId: (roleIds: number[]) => boolean;
-  login: (usuarioLogin: string, senha: string) => Promise<void>;
+  login: (usuarioLogin: string, senha: string) => Promise<LoginResponse>;
   logout: () => void;
 };
-
 
 
 export const AuthContext = createContext<AuthContextValue | undefined>(

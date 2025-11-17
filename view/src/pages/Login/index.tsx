@@ -25,10 +25,21 @@ export const Login = () => {
     setSubmitError(null);
 
     try {
-      await login(data.usuarioLogin, data.senha);
+      const response = await login(data.usuarioLogin, data.senha);
       toast.success("Login realizado com sucesso");
+
+      const { idTipoUsuario } = response.usuario;
+
+      const redirectMap: Record<number, string> = {
+        2: "/logged/cozinha",
+        3: "/logged/copa",
+        1: "/logged/garcom",
+      };
+
+      const redirectTo = redirectMap[idTipoUsuario] ?? "/";
+
       setTimeout(() => {
-        navigate("/logged/home");
+        navigate(redirectTo);
       }, 2000);
     } catch (error: unknown) {
       const message =
@@ -37,6 +48,7 @@ export const Login = () => {
           : "Falha ao autenticar usuário";
 
       setSubmitError(message);
+      toast.error(message);
     }
   };
 

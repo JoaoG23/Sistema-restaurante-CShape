@@ -34,7 +34,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   });
 
-  const handleLogin = async (usuarioLogin: string, senha: string) => {
+  const handleLogin = async (
+    usuarioLogin: string,
+    senha: string
+  ): Promise<LoginResponse> => {
     const response: LoginResponse = await loginRequest({ usuarioLogin, senha });
 
     setToken(response.tokenJwt);
@@ -45,6 +48,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       AUTH_USER_STORAGE_KEY,
       JSON.stringify(response.usuario)
     );
+
+    return response;
   };
 
   const handleLogout = () => {
