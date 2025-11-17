@@ -77,10 +77,26 @@ namespace Sistema_Restaurante.Controllers
         public async Task<IActionResult> ObterPedidosFinalizados()
         {
             var pedidos = await _appDbContext.Pedidos
-                .Include(p => p.Usuario)
-                    .ThenInclude(u => u.TipoUsuario)
                 .Where(p => p.StatusPedido == "Entregue")
+                .Select(p => new
+                {
+                    p.Id,
+                    p.Mesa,
+                    cliente = p.NomeSolicitante,
+                    p.TipoPedido,
+                    p.StatusPedido,
+                    p.Quantidade,
+                    profissionalExecutor = new
+                    {
+                        p.Usuario.NomeCompleto,
+                        profissao = new
+                        {
+                            p.Usuario.TipoUsuario.Descricao
+                        }
+                    }
+                })
                 .ToListAsync();
+
             return Ok(pedidos);
         }
 

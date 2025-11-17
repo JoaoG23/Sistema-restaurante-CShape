@@ -6,6 +6,7 @@ import { PrivateRoute } from "./components/PrivateRoute";
 import { Cozinha } from "./pages/Cozinha";
 import { Copa } from "./pages/Copa";
 import { Usuario } from "./pages/Usuario";
+import { PedidosGarcom } from "./pages/PedidosGarcom";
 
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -54,7 +55,7 @@ function App() {
             element={
               <PrivateRoute allowedRoleIds={[1]} redirectTo="/">
                 <Layout>
-                  <h1>Garçom</h1>
+                  <PedidosGarcom />
                 </Layout>
               </PrivateRoute>
             }

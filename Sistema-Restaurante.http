@@ -1,15 +1,16 @@
 @Sistema_Restaurante_HostAddress = http://localhost:5070
-@JWT_Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6Impvc2UiLCJyb2xlIjoiMiIsImp0aSI6ImY1ZGVkNmU0LThlNjktNDQzZi05NDlhLTk2M2NmMzhlOTk1YiIsIm5iZiI6MTc2MzMzODU3NCwiZXhwIjoxNzYzMzQ1Nzc0LCJpYXQiOjE3NjMzMzg1NzR9.wgya2Z0s8Ls8zWy3G3zK-OuYpReaPr5zeKlsAY662IU
+@JWT_Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6ImFuZ2VsbyIsInJvbGUiOiIzIiwianRpIjoiMGI4MzBlMTMtYTQ2ZS00Zjg1LTlhOWMtY2YwMjMzYTAwMGFkIiwibmJmIjoxNzYzMzgzODc4LCJleHAiOjE3NjMzOTEwNzgsImlhdCI6MTc2MzM4Mzg3OH0.DzOYJVkhVjhvpwZAVCIogb47mSqU80MR8A3AvWbcpXY
 
 ### Criar novo usuário do tipo "Garçom"
 POST {{Sistema_Restaurante_HostAddress}}/api/Usuarios
+Authorization: Bearer {{JWT_Token}}
 Content-Type: application/json
 
 {
-  "NomeCompleto": "Angelo Silva",
-  "UsuarioLogin": "angelo",
-  "Senha": "angelo",
-  "IdTipoUsuario": 2
+  "NomeCompleto": "João Carlos",
+  "UsuarioLogin": "joao",
+  "Senha": "joao",
+  "IdTipoUsuario": 1
 }
 
 ### Listar um usuário específico
@@ -26,9 +27,9 @@ Content-Type: application/json
 
 {
   "id":1,
-  "NomeCompleto": "Administrador Atualizado",
-  "UsuarioLogin": "admin_atualizado",
-  "Senha": "nova_senha123",
+  "NomeCompleto": "Otavio Silva",
+  "UsuarioLogin": "otavio",
+  "Senha": "otavio",
   "IdTipoUsuario": 1
 }
 
@@ -41,11 +42,14 @@ POST {{Sistema_Restaurante_HostAddress}}/api/Autenticacao/login
 Content-Type: application/json
 
 {
-  "UsuarioLogin": "jose",
-  "Senha": "jose"
+  "UsuarioLogin": "angelo",
+  "Senha": "angelo"
 }
 
 #### Pedidos
+### Listar todos os pedidos finalizados
+GET {{Sistema_Restaurante_HostAddress}}/api/Pedidos
+Authorization: Bearer {{JWT_Token}}
 
 ### Criar novo pedido (Garçom)
 POST {{Sistema_Restaurante_HostAddress}}/api/Pedidos
