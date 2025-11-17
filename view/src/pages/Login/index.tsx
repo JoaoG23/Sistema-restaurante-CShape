@@ -64,10 +64,7 @@ export const Login = () => {
                 </span>
                 Sistema Restaurante
               </h3>
-              <h2 className="card-title text-center mb-4">
-        
-                Login
-              </h2>
+              <h2 className="card-title text-center mb-4">Login</h2>
 
               <form onSubmit={handleSubmit(onSubmit)} noValidate>
                 <div className="mb-2">
@@ -134,6 +131,62 @@ export const Login = () => {
                   </span>
                   {isSubmitting ? "Entrando..." : "Login"}
                 </button>
+                <div className="mt-4">
+                  <div className="card border-primary">
+                    <div className="card-header bg-primary text-white">
+                      <i className="bi bi-people me-2"></i>
+                      Usuários de Exemplo
+                    </div>
+                    <ul className="list-group list-group-flush">
+                      <li className="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                          <strong>José Campos</strong>
+                          <div className="text-muted small">Garçom</div>
+                        </div>
+                        <div className="text-end">
+                          <div className="text-monospace">
+                            usuário: <span className="text-primary">jose</span>
+                          </div>
+                          <div className="text-monospace">
+                            senha: <span className="text-primary">admin</span>
+                          </div>
+                        </div>
+                      </li>
+                      <li className="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                          <strong>Maria Silva</strong>
+                          <div className="text-muted small">Cozinheiro</div>
+                        </div>
+                        <div className="text-end">
+                          <div className="text-monospace">
+                            usuário: <span className="text-primary">maria</span>
+                          </div>
+                          <div className="text-monospace">
+                            senha: <span className="text-primary">admin</span>
+                          </div>
+                        </div>
+                      </li>
+                      <li className="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                          <strong>Pedro Oliveira</strong>
+                          <div className="text-muted small">Barman</div>
+                        </div>
+                        <div className="text-end">
+                          <div className="text-monospace">
+                            usuário: <span className="text-primary">pedro</span>
+                          </div>
+                          <div className="text-monospace">
+                            senha: <span className="text-primary">admin</span>
+                          </div>
+                        </div>
+                      </li>
+                    </ul>
+                    <div className="card-footer text-muted small">
+                      <i className="bi bi-info-circle me-1"></i>
+                      Utilize as credenciais acima para testar o sistema
+                    </div>
+                  </div>
+                </div>
               </form>
             </div>
           </div>
